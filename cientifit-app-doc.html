@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cientifit+ · Documentação do App</title>
+<meta name="description" content="Documentação de produto, branding e design system do app Cientifit+ — fitness e nutrição com base científica para o público brasileiro.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232DD4A7'/%3E%3Cstop offset='1' stop-color='%230B7A5E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='22' fill='url(%23g)'/%3E%3Cpath d='M14 30 L24 20 L30 26 L36 18' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='36' cy='18' r='3' fill='%23FFC24B'/%3E%3Ccircle cx='14' cy='30' r='3' fill='%23FFC24B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================= TEMA (CLARO / ESCURO) ================= */
+:root{
+  --font-d:'Sora',sans-serif;--font-b:'Inter',sans-serif;
+  --bg:#0A0E14;--bg2:#0E141C;--surface:#131B25;--surface2:#1A2432;
+  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
+  --text:#EDF2F7;--muted:#8FA0B5;--muted2:#6B7C92;
+  --primary:#2DD4A7;--primary-strong:#10B981;--primary-dim:rgba(45,212,167,.14);
+  --accent:#FFC24B;--accent2:#FF9F1C;--accent-dim:rgba(255,194,75,.14);
+  --blue:#5BA8FF;--blue-dim:rgba(91,168,255,.14);
+  --danger:#FF6B6B;--danger-dim:rgba(255,107,107,.14);
+  --ok:#34D399;--shadow:0 18px 50px -12px rgba(0,0,0,.55);
+  --grad:linear-gradient(120deg,#2DD4A7,#0B7A5E 55%,#5BA8FF);
+  --ring:rgba(45,212,167,.35);
+}
+html[data-theme="light"]{
+  --bg:#F4F7FA;--bg2:#FFFFFF;--surface:#FFFFFF;--surface2:#EEF3F8;
+  --border:rgba(10,25,40,.10);--border2:rgba(10,25,40,.18);
+  --text:#0E1B2A;--muted:#51647A;--muted2:#7C8CA0;
+  --primary:#0E9F73;--primary-strong:#0B7A5E;--primary-dim:rgba(14,159,115,.12);
+  --accent:#D97706;--accent2:#B45309;--accent-dim:rgba(217,119,6,.12);
+  --blue:#2B7DE0;--blue-dim:rgba(43,125,224,.12);
+  --danger:#DC2626;--danger-dim:rgba(220,38,38,.1);
+  --ok:#059669;--shadow:0 18px 40px -16px rgba(20,40,60,.18);
+  --grad:linear-gradient(120deg,#0E9F73,#0B7A5E 55%,#2B7DE0);
+  --ring:rgba(14,159,115,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.2}
+img,svg{display:block}
+a{color:var(--primary);text-decoration:none}
+::selection{background:var(--primary-dim)}
+
+/* ================= HEADER ================= */
+header.doc-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:800;font-size:1.05rem;letter-spacing:.3px}
+.brand svg{width:34px;height:34px}
+.brand .plus{color:var(--accent)}
+.top-spacer{flex:1}
+.top-chips{display:flex;gap:8px;align-items:center}
+.chip-btn{border:1px solid var(--border2);background:var(--surface);color:var(--text);font:600 .78rem var(--font-b);padding:7px 12px;border-radius:999px;cursor:pointer;transition:.2s;display:flex;gap:6px;align-items:center}
+.chip-btn:hover{border-color:var(--primary);transform:translateY(-1px)}
+.chip-btn.active{background:var(--primary-dim);border-color:var(--primary);color:var(--primary)}
+.theme-switch{width:38px;height:38px;border-radius:50%;border:1px solid var(--border2);background:var(--surface);cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:.2s}
+.theme-switch:hover{border-color:var(--primary);transform:rotate(20deg)}
+
+/* ================= LAYOUT ================= */
+.wrap{display:grid;grid-template-columns:250px 1fr;max-width:1280px;margin:0 auto}
+nav.side{position:sticky;top:75px;align-self:start;padding:24px 12px 24px 20px;display:flex;flex-direction:column;gap:2px}
+nav.side a{color:var(--muted);font:600 .85rem var(--font-b);padding:9px 14px;border-radius:10px;border-left:3px solid transparent;transition:.15s}
+nav.side a:hover{color:var(--text);background:var(--surface)}
+nav.side a.on{color:var(--primary);border-left-color:var(--primary);background:var(--primary-dim)}
+main.doc{padding:20px 28px 80px;min-width:0}
+
+/* ================= SEÇÕES ================= */
+section.doc-sec{padding:44px 0 10px;border-top:1px solid var(--border);margin-top:10px;scroll-margin-top:80px}
+section.doc-sec:first-of-type{border-top:none;padding-top:34px}
+.sec-tag{display:inline-flex;align-items:center;gap:6px;font:700 .68rem var(--font-b);letter-spacing:2.5px;text-transform:uppercase;color:var(--primary);background:var(--primary-dim);border:1px solid var(--border2);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h2.sec-title{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;margin-bottom:8px}
+p.sec-sub{color:var(--muted);max-width:760px;font-size:.98rem}
+.lead{color:var(--muted);font-size:1rem}
+
+/* ================= HERO ================= */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:26px 0 18px}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tagline{font-size:1.12rem;color:var(--muted);margin:14px 0 22px;max-width:520px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.pill{font:600 .78rem var(--font-b);padding:7px 13px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--muted)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-logo{display:grid;place-items:center}
+.hero-logo .logo-card{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:44px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-logo .logo-card::before{content:'';position:absolute;inset:-40% 20% auto -30%;height:140%;background:radial-gradient(closest-side,var(--primary-dim),transparent);}
+.hero-logo svg{width:150px;height:150px}
+.logo-name{text-align:center;font-family:var(--font-d);font-weight:800;font-size:1.5rem;margin-top:18px}
+.logo-name span{color:var(--accent)}
+
+/* ================= CARDS / GRID ================= */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;transition:.2s}
+.card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.card h3{font-size:1.02rem;font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.card p{color:var(--muted);font-size:.9rem}
+.card .big{font-family:var(--font-d);font-weight:800;font-size:1.7rem;color:var(--primary)}
+.card .big.accent{color:var(--accent)}
+.card ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.card ul li{font-size:.88rem;color:var(--muted);padding-left:20px;position:relative}
+.card ul li::before{content:'✓';position:absolute;left:0;color:var(--primary);font-weight:700}
+
+/* ================= PALETA ================= */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.swatch{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+.swatch .chip{height:72px}
+.swatch .info{padding:10px 12px}
+.swatch .info b{font:700 .8rem var(--font-d)}
+.swatch .info span{display:block;font:500 .72rem var(--font-b);color:var(--muted);letter-spacing:.5px}
+
+/* ================= TIPOGRAFIA ================= */
+.type-demo{display:flex;flex-direction:column;gap:6px;padding:6px 0}
+.type-demo .h1{font-family:var(--font-d);font-weight:800;font-size:2.6rem}
+.type-demo .h2{font-family:var(--font-d);font-weight:700;font-size:1.9rem}
+.type-demo .h3{font-family:var(--font-d);font-weight:600;font-size:1.3rem}
+.type-demo .body{font-family:var(--font-b);font-size:1rem;color:var(--muted)}
+.type-demo .cap{font-family:var(--font-b);font-weight:700;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ================= COMPONENTES (design system) ================= */
+.ds-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.btn{font:700 .9rem var(--font-b);border:none;border-radius:14px;padding:12px 22px;cursor:pointer;transition:.2s;display:inline-flex;gap:8px;align-items:center}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 8px 24px -8px var(--ring)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px var(--ring)}
+.btn.ghost{background:transparent;border:1.5px solid var(--border2);color:var(--text)}
+.btn.ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn.accent{background:var(--accent);color:#1a1205;box-shadow:0 8px 24px -8px var(--accent-dim)}
+.btn.sm{padding:8px 15px;font-size:.8rem;border-radius:11px}
+.btn:active{transform:scale(.96)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 .8rem var(--font-b);padding:8px 14px;border-radius:999px;border:1.5px solid var(--border2);background:var(--surface);color:var(--muted);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--primary);color:var(--text)}
+.chip.sel{background:var(--primary-dim);border-color:var(--primary);color:var(--primary)}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.field label{font:700 .75rem var(--font-b);color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.field input,.field select{background:var(--surface);border:1.5px solid var(--border2);border-radius:12px;padding:12px 14px;color:var(--text);font:500 .9rem var(--font-b);outline:none;transition:.2s}
+.field input:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-dim)}
+.switch{width:48px;height:27px;border-radius:999px;background:var(--surface2);border:1px solid var(--border2);position:relative;cursor:pointer;transition:.2s}
+.switch::after{content:'';position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:var(--primary);border-color:var(--primary)}
+.switch.on::after{left:23px}
+.badge{font:700 .68rem var(--font-b);padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+.badge.green{background:var(--primary-dim);color:var(--primary)}
+.badge.gold{background:var(--accent-dim);color:var(--accent)}
+.badge.blue{background:var(--blue-dim);color:var(--blue)}
+.badge.red{background:var(--danger-dim);color:var(--danger)}
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:4px;max-width:360px}
+.tabs button{flex:1;border:none;background:transparent;color:var(--muted);font:600 .82rem var(--font-b);padding:9px;border-radius:9px;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--primary-dim);color:var(--primary)}
+.prog{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;flex:1}
+.prog i{display:block;height:100%;border-radius:99px;background:var(--grad);width:60%}
+.prog-row{display:flex;align-items:center;gap:10px}
+
+/* ================= MOCKUPS (TELAS) ================= */
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px;margin-top:18px}
+.mock{display:flex;flex-direction:column;gap:12px}
+.mock figcaption{font-size:.86rem;color:var(--muted)}
+.mock figcaption b{color:var(--text);font-family:var(--font-d)}
+.mock figcaption .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.phone{width:262px;margin:0 auto;background:var(--bg2);border:1px solid var(--border2);border-radius:38px;padding:10px;box-shadow:var(--shadow);position:relative}
+.phone .scr{background:var(--bg);border-radius:29px;overflow:hidden;position:relative;height:520px;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:86px;height:20px;background:var(--bg2);border-radius:999px;z-index:5}
+.appbar{display:flex;align-items:center;gap:8px;padding:34px 14px 10px;font-family:var(--font-d);font-weight:700;font-size:.86rem}
+.appbar .dot{width:26px;height:26px;border-radius:8px;background:var(--grad)}
+.appbar .sp{flex:1}
+.appbar .ic{width:26px;height:26px;border-radius:8px;background:var(--surface2);display:grid;place-items:center;font-size:.72rem}
+.scr-pad{padding:8px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:hidden}
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px}
+.mc h4{font-size:.82rem;font-weight:700;margin-bottom:2px}
+.mc p{font-size:.72rem;color:var(--muted)}
+.mc .row{display:flex;align-items:center;gap:8px}
+.mc .row .lbl{font-size:.72rem;color:var(--muted);flex:1}
+.mc .row .val{font:700 .82rem var(--font-d);color:var(--primary)}
+.mc-hero{background:var(--grad);border:none;color:#fff}
+.mc-hero h4{color:#fff;font-size:.9rem}
+.mc-hero p{color:rgba(255,255,255,.85)}
+.mc-row{display:flex;gap:8px}
+.mc-row .mc{flex:1}
+.ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 .78rem var(--font-d);background:conic-gradient(var(--primary) 0 72%,var(--surface2) 72% 100%);position:relative}
+.ring::before{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--surface)}
+.ring b{position:relative;z-index:1}
+.ex{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+.ex .thumb{width:44px;height:44px;border-radius:10px;background:var(--primary-dim);display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+.ex .t{flex:1}
+.ex .t b{font-size:.8rem;display:block}
+.ex .t span{font-size:.68rem;color:var(--muted)}
+.ex .sets{font:700 .72rem var(--font-d);color:var(--accent)}
+.msg{max-width:78%;padding:9px 12px;border-radius:14px;font-size:.74rem}
+.msg.ai{background:var(--surface);border:1px solid var(--border);border-top-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--grad);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.chatbox{display:flex;gap:6px;margin-top:auto}
+.chatbox .in{flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:9px 12px;font-size:.74rem;color:var(--muted)}
+.chatbox .send{width:32px;height:32px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:.85rem}
+.food{display:flex;align-items:center;gap:10px}
+.food .ft{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem}
+.food .t{flex:1}
+.food .t b{font-size:.78rem;display:block}
+.food .t span{font-size:.68rem;color:var(--muted)}
+.food .cal{font:700 .74rem var(--font-d);color:var(--muted)}
+.scan{height:150px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,var(--primary-dim),var(--blue-dim));border:2px dashed var(--primary);font-size:.8rem;color:var(--primary);text-align:center;padding:10px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:74px;padding:6px 2px}
+.bars i{flex:1;border-radius:5px 5px 2px 2px;background:var(--primary);opacity:.35}
+.bars i.hi{opacity:1;background:var(--grad)}
+.bars i.lo{opacity:.55}
+.plan{border:1.5px solid var(--border2);border-radius:16px;padding:14px;text-align:center;position:relative}
+.plan.hot{border-color:var(--accent);background:var(--accent-dim)}
+.plan h5{font-family:var(--font-d);font-size:.9rem}
+.plan .price{font-family:var(--font-d);font-weight:800;font-size:1.35rem;margin:6px 0 2px}
+.plan .price small{font-size:.7rem;font-weight:600;color:var(--muted)}
+.plan ul{list-style:none;font-size:.7rem;color:var(--muted);text-align:left;display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.plan ul li{padding-left:14px;position:relative}
+.plan ul li::before{content:'✓';position:absolute;left:0;color:var(--primary);font-weight:700}
+.plan .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--accent);color:#1a1205;font:700 .62rem var(--font-b);padding:3px 10px;border-radius:999px;letter-spacing:.5px;white-space:nowrap}
+
+/* ================= TABELAS ================= */
+table.doc{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:14px}
+table.doc th,table.doc td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border)}
+table.doc th{font:700 .72rem var(--font-b);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+table.doc td{color:var(--muted)}
+table.doc td b{color:var(--text)}
+table.doc tr:hover td{background:var(--surface)}
+
+/* ================= FOOTER ================= */
+footer.doc{margin-top:70px;padding:28px;border-top:1px solid var(--border);color:var(--muted2);font-size:.8rem;text-align:center}
+
+/* ================= RESPONSIVO ================= */
+@media(max-width:980px){.wrap{grid-template-columns:1fr}nav.side{position:static;flex-direction:row;flex-wrap:wrap;padding:10px 14px;gap:6px}nav.side a{border-left:none;border-bottom:2px solid transparent;border-radius:8px}nav.side a.on{border-bottom-color:var(--primary)}.hero{grid-template-columns:1fr}.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}main.doc{padding:14px 14px 60px}header.doc-top{padding:10px 12px}.brand .bname{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="doc-top">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4A7"/><stop offset="1" stop-color="#0B7A5E"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#lg)"/><path d="M14 30 L24 20 L30 26 L36 18" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="18" r="3" fill="#FFC24B"/><circle cx="14" cy="30" r="3" fill="#FFC24B"/></svg>
+    <span>Cientifit<b class="plus">+</b> <span class="bname" style="font-weight:400;color:var(--muted);font-size:.85rem">· Doc</span></span>
+  </div>
+  <div class="top-spacer"></div>
+  <div class="top-chips">
+    <div class="tabs" style="max-width:none">
+      <button data-lang="pt" class="on">PT</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="es">ES</button>
+    </div>
+    <button class="theme-switch" id="themeBtn" title="Alternar tema">🌙</button>
+  </div>
+</header>
+
+<div class="wrap">
+<!-- ================= NAV ================= -->
+<nav class="side" id="sideNav">
+  <a href="#inicio" data-i18n="nav_inicio">Início</a>
+  <a href="#visao" data-i18n="nav_visao">Visão & Público</a>
+  <a href="#branding" data-i18n="nav_branding">Branding</a>
+  <a href="#design" data-i18n="nav_design">Design System</a>
+  <a href="#telas" data-i18n="nav_telas">Telas & Fluxo</a>
+  <a href="#recursos" data-i18n="nav_recursos">Mapa de Recursos</a>
+  <a href="#tecnica" data-i18n="nav_tecnica">Especificação Técnica</a>
+  <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
+</nav>
+
+<main class="doc">
+
+<!-- ================= HERO ================= -->
+<section class="doc-sec" id="inicio">
+  <div class="hero">
+    <div>
+      <span class="sec-tag">🏗️ <span data-i18n="hero_tag">Documentação de Produto · v1.0</span></span>
+      <h1>Cientifit<em>+</em> — <span data-i18n="hero_t1">ciência que constrói o</span> <em data-i18n="hero_t2">seu melhor corpo</em></h1>
+      <p class="tagline" data-i18n="hero_sub">App de treino e nutrição com base científica, desenhado para o público brasileiro: preços em reais, comida de verdade no banco de dados e um coach de IA que fala a sua língua.</p>
+      <div class="hero-pills">
+        <span class="pill">🇧🇷 pt-BR</span><span class="pill">🇺🇸 EN</span><span class="pill">🇪🇸 ES</span>
+        <span class="pill">🌙 <span data-i18n="pill_dark">Tema escuro</span></span><span class="pill">☀️ <span data-i18n="pill_light">Tema claro</span></span>
+        <span class="pill">💰 R$</span><span class="pill">📱 iOS + Android</span>
+      </div>
+      <div class="hero-cta">
+        <button class="btn primary" data-i18n="hero_cta">Explorar a documentação</button>
+        <button class="btn ghost" data-i18n="hero_cta2">Ver telas</button>
+      </div>
+    </div>
+    <div class="hero-logo">
+      <div class="logo-card">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4A7"/><stop offset="1" stop-color="#0B7A5E"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#lg2)"/><path d="M14 30 L24 20 L30 26 L36 18" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="18" r="3" fill="#FFC24B"/><circle cx="14" cy="30" r="3" fill="#FFC24B"/></svg>
+        <div class="logo-name">Cientifit<span>+</span></div>
+        <p style="color:var(--muted);font-size:.78rem;text-align:center;margin-top:4px" data-i18n="hero_logo_sub">Seu treino com base na ciência</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISÃO ================= -->
+<section class="doc-sec" id="visao">
+  <span class="sec-tag">🎯 <span data-i18n="visao_tag">Visão & Público</span></span>
+  <h2 class="sec-title" data-i18n="visao_title">Um app de fitness que o Brasil já entende</h2>
+  <p class="sec-sub" data-i18n="visao_sub">O Cientifit+ traduz a proposta do Built With Science+ para a realidade brasileira — sem perder a base científica, mas falando a língua, os valores e a cultura fitness do país.</p>
+
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><h3>🧠 <span data-i18n="v1_t">Ciência de verdade</span></h3><p data-i18n="v1_p">Métodos validados por pesquisadores (sobrecarga progressiva, déficit calórico inteligente) explicados em linguagem simples, sem mimimi.</p></div>
+    <div class="card"><h3>🇧🇷 <span data-i18n="v2_t">Feito para o Brasil</span></h3><p data-i18n="v2_p">Preços em reais, banco de alimentos com feijão, arroz, açaí, pão de queijo e coxinha, e planos que respeitam a rotina e o bolso brasileiro.</p></div>
+    <div class="card"><h3>🤖 <span data-i18n="v3_t">Coach de IA acessível</span></h3><p data-i18n="v3_p">Um assistente que responde em pt-BR, EN ou ES, entende "tô em déficit" e sugere ajustes práticos no treino e na dieta.</p></div>
+    <div class="card"><h3>💪 <span data-i18n="v4_t">Treino na academia e em casa</span></h3><p data-i18n="v4_p">Planos para musculação (treino ABC), cárdio e treinos em casa sem equipamento — porque nem todo mundo treina em uma smart gym.</p></div>
+    <div class="card"><h3>📲 <span data-i18n="v5_t">Lembretes por WhatsApp</span></h3><p data-i18n="v5_p">Notificações pelo canal que o brasileiro mais usa: lembrete de treino, de água e de refeição direto no WhatsApp.</p></div>
+    <div class="card"><h3>🛡️ <span data-i18n="v6_t">Dados protegidos</span></h3><p data-i18n="v6_p">LGPD em primeiro lugar: dados de saúde criptografados, controle total do usuário e nenhuma venda de dados a terceiros.</p></div>
+  </div>
+
+  <h3 style="margin-top:34px;font-size:1.15rem" data-i18n="persona_t">Persona principal</h3>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="big">25–40</div><p data-i18n="p1_p">anos — homens e mulheres que treinam 3–5x por semana, mas sentem que "treinam no escuro" e querem orientação com método.</p></div>
+    <div class="card"><div class="big accent">R$ 29,90<span style="font-size:.85rem;color:var(--muted);font-weight:600"> /mês</span></div><p data-i18n="p2_p">ponto ideal de preço sugerido (equivalente a ~1 pizza por mês) — abaixo do custo de um personal, acima do "gratuito cheio de ads".</p></div>
+    <div class="card"><div class="big">3<span style="font-size:.85rem;color:var(--muted);font-weight:600"> idiomas</span></div><p data-i18n="p3_p">pt-BR nativo, com EN e ES — pronto para o mercado latino e para brasileiros no exterior.</p></div>
+  </div>
+
+  <h3 style="margin-top:34px;font-size:1.15rem" data-i18n="br_t">Ajustes culturais (por quê)</h3>
+  <table class="doc">
+    <thead><tr><th data-i18n="th_item">Item</th><th data-i18n="th_global">Apps globais fazem</th><th data-i18n="th_br">Cientifit+ faz</th></tr></thead>
+    <tbody>
+      <tr><td><b data-i18n="b1_t">Banco de alimentos</b></td><td data-i18n="b1_g">Aveia, frango, brócolis, quinoa</td><td data-i18n="b1_b">+ arroz e feijão, açaí, pão de queijo, coxinha, tapioca, churrasco, feijoada (com moderação 😉)</td></tr>
+      <tr><td><b data-i18n="b2_t">Termos</b></td><td data-i18n="b2_g">"Chest day", "abs", "cardio"</td><td data-i18n="b2_b">"Dia de peito", "abdômen", "aeróbico/cárdio", "treino ABC", "perna, costas, peito"</td></tr>
+      <tr><td><b data-i18n="b3_t">Pagamento</b></td><td data-i18n="b3_g">Cartão internacional</td><td data-i18n="b3_b">PIX, boleto, cartão em R$, plano anual com 2 meses grátis</td></tr>
+      <tr><td><b data-i18n="b4_t">Notificações</b></td><td data-i18n="b4_g">Push genérico</td><td data-i18n="b4_b">Push + lembrete por WhatsApp e modo "bora treinar?" com mensagens motivacionais</td></tr>
+      <tr><td><b data-i18n="b5_t">Equipamento</b></td><td data-i18n="b5_g">Assume academia completa</td><td data-i18n="b5_b">Filtro por equipamento disponível: academia, halteres, elástico, peso do corpo (muitos treinam em casa)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= BRANDING ================= -->
+<section class="doc-sec" id="branding">
+  <span class="sec-tag">🎨 <span data-i18n="brand_tag">Branding</span></span>
+  <h2 class="sec-title" data-i18n="brand_title">Identidade: energia brasileira com método científico</h2>
+  <p class="sec-sub" data-i18n="brand_sub">O nome "Cientifit+" une ciência e fitness. A marca é calorosa e motivacional, mas nunca promete milagre — fala de método, consistência e evidência.</p>
+
+  <div class="grid g2" style="margin-top:24px">
+    <div class="card">
+      <h3>🪪 <span data-i18n="nm_t">Nome e significado</span></h3>
+      <p><b>Cientifit+</b> — <span data-i18n="nm_p1">"cienti" de ciência + "fit" de fitness. O "+" representa evolução e a versão premium.</span></p>
+      <p style="margin-top:8px" data-i18n="nm_p2">Alternativas avaliadas: FitCiência, TreinoCerto, CorpoCientífico, BiomeFit. "Cientifit" venceu por ser curto, fácil de pronunciar em pt/en/es e ter o domínio disponível.</p>
+      <div class="ds-row" style="margin-top:14px">
+        <span class="badge green">pt: "Cientifit+"</span>
+        <span class="badge green">en: "Cientifit+"</span>
+        <span class="badge green">es: "Cientifit+"</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🗣️ <span data-i18n="tv_t">Tom de voz</span></h3>
+      <ul>
+        <li data-i18n="tv_1">Caloroso e direto: "Bora treinar?" em vez de "Time to work out?"</li>
+        <li data-i18n="tv_2">Científico, mas sem jargão: explica o "porquê" em 1 frase</li>
+        <li data-i18n="tv_3">Nunca promete resultado em X dias — fala em processo e consistência</li>
+        <li data-i18n="tv_4">Usa emojis com moderação e frases motivacionais BR ("foco no processo", "um dia de cada vez")</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:34px;font-size:1.15rem" data-i18n="pal_t">Paleta de cores</h3>
+  <div class="swatches" style="margin-top:14px">
+    <div class="swatch"><div class="chip" style="background:#0E9F73"></div><div class="info"><b>Verde Esmeralda</b><span>Primária · saúde, ciência</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#2DD4A7"></div><div class="info"><b>Verde Menta</b><span>Primária (dark) · destaques</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#FFC24B"></div><div class="info"><b>Dourado</b><span>Secundária · energia, conquistas</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#FF9F1C"></div><div class="info"><b>Amarelo Queimado</b><span>CTA quente, avisos</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#5BA8FF"></div><div class="info"><b>Azul Céu</b><span>Tecnologia, IA, links</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#0A0E14"></div><div class="info"><b>Grafite</b><span>Fundo (dark), texto</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#F4F7FA"></div><div class="info"><b>Branco Nuvem</b><span>Fundo (light), texto</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#FF6B6B"></div><div class="info"><b>Coral</b><span>Erros, alertas, coração</span></div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:24px">
+    <div class="card">
+      <h3>🔤 <span data-i18n="typ_t">Tipografia</span></h3>
+      <div class="type-demo">
+        <div class="h1">Bora treinar! 💪</div>
+        <div class="h2">Sobrecarga progressiva</div>
+        <div class="h3">Dia de Perna</div>
+        <div class="body">Sora (títulos) + Inter (texto). Ambas com suporte completo a acentos do pt-BR e espanhol.</div>
+        <div class="cap">Sora 800 · Inter 400/600/700</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📐 <span data-i18n="logo_t">Logo & uso</span></h3>
+      <p data-i18n="logo_p1">O símbolo é um gráfico de progresso ascendente dentro de um círculo verde — remete a evolução, dados e ciência. Os pontos dourados marcam as conquistas.</p>
+      <p style="margin-top:8px" data-i18n="logo_p2">Regras: fundo sempre em superfície clara/escura; o símbolo nunca é recolorido fora da paleta; mínimo de 32px; versão em ícone para app e favicon.</p>
+      <div class="ds-row" style="margin-top:12px">
+        <div style="width:54px;height:54px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center"><svg viewBox="0 0 48 48" style="width:40px;height:40px"><circle cx="24" cy="24" r="22" fill="#0E9F73"/><path d="M14 30 L24 20 L30 26 L36 18" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="18" r="3" fill="#FFC24B"/><circle cx="14" cy="30" r="3" fill="#FFC24B"/></svg></div>
+        <div style="width:54px;height:54px;border-radius:14px;background:#0E9F73;display:grid;place-items:center"><svg viewBox="0 0 48 48" style="width:40px;height:40px"><circle cx="24" cy="24" r="22" fill="#fff" opacity=".12"/><path d="M14 30 L24 20 L30 26 L36 18" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="18" r="3" fill="#FFC24B"/><circle cx="14" cy="30" r="3" fill="#FFC24B"/></svg></div>
+        <div style="width:54px;height:54px;border-radius:14px;background:#fff;border:1px solid #ddd;display:grid;place-items:center"><svg viewBox="0 0 48 48" style="width:40px;height:40px"><circle cx="24" cy="24" r="22" fill="#0E9F73"/><path d="M14 30 L24 20 L30 26 L36 18" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="18" r="3" fill="#FFC24B"/><circle cx="14" cy="30" r="3" fill="#FFC24B"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESIGN SYSTEM ================= -->
+<section class="doc-sec" id="design">
+  <span class="sec-tag">🧩 <span data-i18n="ds_tag">Design System</span></span>
+  <h2 class="sec-title" data-i18n="ds_title">Componentes e temas (claro / escuro)</h2>
+  <p class="sec-sub" data-i18n="ds_sub">Sistema em CSS variables: um único design, dois temas. O toggle acima alterna esta documentação — o app usa o mesmo mecanismo, com detecção automática do sistema e opção manual.</p>
+
+  <div class="grid g2" style="margin-top:24px">
+    <div class="card">
+      <h3>🔘 <span data-i18n="btn_t">Botões</span></h3>
+      <div class="ds-row">
+        <button class="btn primary">💪 <span data-i18n="b1">Começar agora</span></button>
+        <button class="btn accent">⭐ <span data-i18n="b2">Assinar</span></button>
+        <button class="btn ghost" data-i18n="b3">Pular</button>
+        <button class="btn primary sm" data-i18n="b4">Continuar</button>
+      </div>
+      <p style="margin-top:10px;font-size:.85rem;color:var(--muted)" data-i18n="btn_p">Primário (gradiente verde) para a ação principal; dourado para compras/conquistas; ghost para ações secundárias. Raio 14px, altura mínima 48px (toque).</p>
+    </div>
+    <div class="card">
+      <h3>🏷️ <span data-i18n="chip_t">Chips & badges</span></h3>
+      <div class="ds-row">
+        <span class="chip sel">🏋️ Musculação</span>
+        <span class="chip">🏠 Em casa</span>
+        <span class="chip">🏃 Cárdio</span>
+        <span class="badge green" data-i18n="bd1">Novo</span>
+        <span class="badge gold" data-i18n="bd2">Premium</span>
+        <span class="badge blue" data-i18n="bd3">IA</span>
+        <span class="badge red" data-i18n="bd4">Alerta</span>
+      </div>
+      <p style="margin-top:10px;font-size:.85rem;color:var(--muted)" data-i18n="chip_p">Chips para filtros e seleção (estado selecionado em verde). Badges para status e tags do conteúdo.</p>
+    </div>
+    <div class="card">
+      <h3>⌨️ <span data-i18n="inp_t">Campos & busca</span></h3>
+      <div class="field"><label data-i18n="lbl1">Peso (kg)</label><input type="number" placeholder="70"></div>
+      <div class="field"><label data-i18n="lbl2">Nível de treino</label><select><option data-i18n="opt1">Iniciante</option><option data-i18n="opt2">Intermediário</option><option data-i18n="opt3">Avançado</option></select></div>
+      <p style="font-size:.85rem;color:var(--muted)" data-i18n="inp_p">Foco em acessibilidade: contraste AA, alvo de toque ≥ 44px, feedback de foco em verde.</p>
+    </div>
+    <div class="card">
+      <h3>🎚️ <span data-i18n="ctrl_t">Controles & progresso</span></h3>
+      <div class="ds-row">
+        <div class="switch on"></div><div class="switch"></div>
+        <div class="prog-row" style="flex:1"><div class="prog"><i></i></div><span style="font:700 .8rem var(--font-d)">60%</span></div>
+      </div>
+      <div class="ds-row" style="margin-top:12px">
+        <div class="tabs"><button class="on" data-i18n="t1">Treino</button><button data-i18n="t2">Dieta</button><button data-i18n="t3">Dados</button></div>
+      </div>
+      <p style="margin-top:10px;font-size:.85rem;color:var(--muted)" data-i18n="ctrl_p">Switch com cor primária, barras de progresso com gradiente e abas segmentadas para navegação em subseções.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TELAS ================= -->
+<section class="doc-sec" id="telas">
+  <span class="sec-tag">📱 <span data-i18n="telas_tag">Telas & Fluxo</span></span>
+  <h2 class="sec-title" data-i18n="telas_title">As telas do app</h2>
+  <p class="sec-sub" data-i18n="telas_sub">Fluxo principal: Onboarding → Quiz de avaliação → Home (treino do dia) → Treino / Nutrição / Chat IA / Progresso. As telas abaixo são mockups de alta fidelidade para guiar a implementação.</p>
+
+  <div class="mock-grid">
+
+    <!-- 1. ONBOARDING -->
+    <figure class="mock">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="scr-pad" style="justify-content:center;align-items:center;gap:16px">
+          <svg viewBox="0 0 48 48" style="width:84px;height:84px"><circle cx="24" cy="24" r="22" fill="#0E9F73"/><path d="M14 30 L24 20 L30 26 L36 18" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="18" r="3" fill="#FFC24B"/><circle cx="14" cy="30" r="3" fill="#FFC24B"/></svg>
+          <div style="text-align:center">
+            <h3 style="font-size:1.25rem" data-i18n="ob_h">Bora transformar?</h3>
+            <p style="color:var(--muted);font-size:.82rem;margin-top:4px" data-i18n="ob_p">Treino e nutrição com base científica, no seu ritmo e no seu bolso.</p>
+          </div>
+          <div style="display:flex;gap:6px"><i style="width:18px;height:5px;border-radius:9px;background:var(--primary)"></i><i style="width:5px;height:5px;border-radius:9px;background:var(--surface2)"></i><i style="width:5px;height:5px;border-radius:9px;background:var(--surface2)"></i></div>
+          <button class="btn primary sm" data-i18n="ob_cta">Começar →</button>
+          <div style="display:flex;gap:6px">
+            <button class="chip-btn" style="font-size:.72rem">🇧🇷 PT</button><button class="chip-btn" style="font-size:.72rem">🇺🇸 EN</button><button class="chip-btn" style="font-size:.72rem">🇪🇸 ES</button>
+          </div>
+        </div>
+      </div></div>
+      <figcaption><b data-i18n="ob_t">Onboarding</b> <span data-i18n="ob_d">3 slides (benefício → ciência → privacidade), escolha de idioma e tema, CTA único.</span><span class="tags"><span class="badge green" data-i18n="bd1">Novo</span></span></figcaption>
+    </figure>
+
+    <!-- 2. QUIZ -->
+    <figure class="mock">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="appbar"><div class="dot"></div><span data-i18n="qz_t">Avaliação</span><div class="sp"></div><div class="ic">2/7</div></div>
+        <div class="scr-pad">
+          <div class="prog"><i style="width:28%"></i></div>
+          <h3 style="font-size:1rem" data-i18n="qz_h">Qual é o seu principal objetivo?</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="chip" style="justify-content:flex-start" data-i18n="qz_o1">💪 Ganhar massa muscular</div>
+            <div class="chip sel" style="justify-content:flex-start" data-i18n="qz_o2">🔥 Perder gordura</div>
+            <div class="chip" style="justify-content:flex-start" data-i18n="qz_o3">⚖️ Recomp (ganhar músculo e perder gordura)</div>
+            <div class="chip" style="justify-content:flex-start" data-i18n="qz_o4">❤️ Saúde e condicionamento</div>
+          </div>
+          <button class="btn primary sm" style="margin-top:auto" data-i18n="b4">Continuar</button>
+        </div>
+      </div></div>
+      <figcaption><b data-i18n="qz_t2">Quiz de avaliação</b> <span data-i18n="qz_d">7 perguntas: objetivo, nível, frequência, equipamento, lesões, medidas e dieta. Gera o plano personalizado.</span></figcaption>
+    </figure>
+
+    <!-- 3. HOME -->
+    <figure class="mock">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="appbar"><div class="dot"></div><span data-i18n="hm_t">Cientifit+</span><div class="sp"></div><div class="ic">🔔</div></div>
+        <div class="scr-pad">
+          <div class="mc mc-hero">
+            <p data-i18n="hm_s">Boa tarde, Rafa! 👋</p>
+            <h4 data-i18n="hm_h">Hoje é dia de PERNA 🦵</h4>
+            <div class="row" style="margin-top:8px"><span class="lbl" data-i18n="hm_d">Treino 4 · 45 min · 6 exercícios</span><button class="btn primary sm" style="padding:6px 14px" data-i18n="hm_cta">Treinar</button></div>
+          </div>
+          <div class="mc-row">
+            <div class="mc"><div class="row"><div class="ring"><b>72%</b></div></div><h4 style="margin-top:6px" data-i18n="hm_c">Calorias</h4><p>1.580 / 2.200</p></div>
+            <div class="mc"><h4 data-i18n="hm_w">Água 💧</h4><p>1,2L / 2,5L</p><div class="prog" style="margin-top:6px"><i style="width:48%"></i></div><h4 style="margin-top:8px" data-i18n="hm_p">Passos 🚶</h4><p>4.310 / 8.000</p></div>
+          </div>
+          <div class="mc"><h4 data-i18n="hm_n">Próxima refeição</h4><div class="food" style="margin-top:8px"><div class="ft" style="background:var(--accent-dim)">🍚</div><div class="t"><b data-i18n="hm_nm">Almoço</b><span>14:00 · Arroz, feijão, frango</span></div><div class="cal">620 kcal</div></div></div>
+        </div>
+      </div></div>
+      <figcaption><b data-i18n="hm_t2">Home / Dashboard</b> <span data-i18n="hm_d2">Resumo do dia: treino, calorias, água, passos e próxima refeição. Saudação calorosa e CTA único.</span></figcaption>
+    </figure>
+
+    <!-- 4. TREINO -->
+    <figure class="mock">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="appbar"><div class="dot"></div><span data-i18n="tr_t">Dia de Perna</span><div class="sp"></div><div class="ic">⏱️</div></div>
+        <div class="scr-pad">
+          <div class="mc"><div class="row"><span class="lbl" data-i18n="tr_p1">Exercício 2 de 6</span><span class="val">Agachamento</span></div><div class="prog" style="margin-top:6px"><i style="width:33%"></i></div></div>
+          <div class="ex"><div class="thumb">🎥</div><div class="t"><b data-i18n="tr_e1">Agachamento</b><span data-i18n="tr_s1">4 × 8–10 · 60s descanso</span></div><div class="sets">✓ 3/4</div></div>
+          <div class="ex"><div class="thumb">🎥</div><div class="t"><b data-i18n="tr_e2">Leg Press</b><span data-i18n="tr_s2">4 × 10–12 · 60s</span></div><div class="sets">1/4</div></div>
+          <div class="ex"><div class="thumb">🎥</div><div class="t"><b data-i18n="tr_e3">Cadeira Extensora</b><span data-i18n="tr_s3">3 × 12–15 · 45s</span></div><div class="sets">0/3</div></div>
+          <button class="btn primary sm" style="margin-top:auto" data-i18n="tr_cta">Concluir treino 🎉</button>
+        </div>
+      </div></div>
+      <figcaption><b data-i18n="tr_t2">Treino do dia</b> <span data-i18n="tr_d">Vídeos de execução, séries e descanso com timer, sobrecarga progressiva sugerida a cada sessão, modo offline para vídeos.</span></figcaption>
+    </figure>
+
+    <!-- 5. NUTRIÇÃO -->
+    <figure class="mock">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="appbar"><div class="dot"></div><span data-i18n="nt_t">Nutrição</span><div class="sp"></div><div class="ic">📷</div></div>
+        <div class="scr-pad">
+          <div class="mc mc-hero"><h4 data-i18n="nt_h">Metas de hoje</h4><div class="row" style="margin-top:6px"><span class="lbl">Calorias</span><span>1.580 / 2.200</span></div><div class="row"><span class="lbl">Proteína</span><span>118 / 150 g</span></div><div class="row"><span class="lbl">Carboidrato</span><span>150 / 220 g</span></div><div class="row"><span class="lbl">Gordura</span><span>48 / 70 g</span></div></div>
+          <div class="mc"><h4 style="font-size:.78rem" data-i18n="nt_r">Refeições</h4>
+            <div class="food" style="margin-top:6px"><div class="ft" style="background:var(--accent-dim)">☕</div><div class="t"><b data-i18n="nt_b1">Café da manhã</b><span>Pão de queijo + café c/ leite</span></div><div class="cal">✓ 380</div></div>
+            <div class="food" style="margin-top:6px"><div class="ft" style="background:var(--primary-dim)">🍚</div><div class="t"><b data-i18n="nt_b2">Almoço</b><span>Arroz, feijão, frango grelhado</span></div><div class="cal">620</div></div>
+            <div class="food" style="margin-top:6px"><div class="ft" style="background:var(--blue-dim)">🥤</div><div class="t"><b data-i18n="nt_b3">Lanche</b><span>Whey + banana</span></div><div class="cal">250</div></div>
+          </div>
+          <button class="btn accent sm" data-i18n="nt_cta">📷 Escanear refeição</button>
+        </div>
+      </div></div>
+      <figcaption><b data-i18n="nt_t2">Nutrição</b> <span data-i18n="nt_d">Macros do dia, refeições com alimentos brasileiros e botão do scanner de IA.</span></figcaption>
+    </figure>
+
+    <!-- 6. SCANNER -->
+    <figure class="mock">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="appbar"><div class="dot"></div><span data-i18n="sc_t">Scanner de IA</span><div class="sp"></div><div class="ic">✨</div></div>
+        <div class="scr-pad">
+          <div class="scan">🍽️<br><span data-i18n="sc_h">Aponte para a comida<br>ou tire uma foto</span></div>
+          <div class="mc"><h4 style="font-size:.8rem" data-i18n="sc_r">Resultado estimado</h4>
+            <div class="food" style="margin-top:6px"><div class="ft" style="background:var(--primary-dim)">🍛</div><div class="t"><b>Prato do dia</b><span data-i18n="sc_d">Arroz, feijão, frango, salada</span></div><div class="cal">~640 kcal</div></div>
+            <div class="row" style="margin-top:8px"><span class="lbl">Proteína</span><span class="val">42 g</span></div>
+            <div class="row"><span class="lbl">Carboidrato</span><span class="val">78 g</span></div>
+            <div class="row"><span class="lbl">Gordura</span><span class="val">16 g</span></div>
+          </div>
+          <button class="btn primary sm" data-i18n="sc_cta">Confirmar refeição</button>
+        </div>
+      </div></div>
+      <figcaption><b data-i18n="sc_t2">Scanner de refeição (IA)</b> <span data-i18n="sc_d2">Foto → estimativa de macros em segundos. Treinado também para pratos brasileiros (feijoada, açaí, PF).</span></figcaption>
+    </figure>
+
+    <!-- 7. CHAT -->
+    <figure class="mock">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="appbar"><div class="dot"></div><span data-i18n="ch_t">Coach IA</span><div class="sp"></div><div class="badge blue" style="font-size:.6rem">IA</div></div>
+        <div class="scr-pad">
+          <div class="msg ai" data-i18n="ch_m1">Oi, Rafa! Vi que o treino de hoje é perna. Bora focar na execução? 🔥</div>
+          <div class="msg me" data-i18n="ch_m2">Tô com pouco tempo, posso cortar um exercício?</div>
+          <div class="msg ai" data-i18n="ch_m3">Pode sim! Sugiro pular a Cadeira Extensora e manter o agachamento — ele recruta mais músculos. Ajustei seu plano de hoje (5 exercícios, 38 min). 👍</div>
+          <div class="chatbox"><div class="in" data-i18n="ch_ph">Pergunte sobre treino, dieta…</div><div class="send">➤</div></div>
+        </div>
+      </div></div>
+      <figcaption><b data-i18n="ch_t2">Chat com Coach IA</b> <span data-i18n="ch_d">Assistente com acesso ao contexto do usuário (treinos, dieta, medidas) que responde em pt-BR, EN ou ES e ajusta planos em tempo real.</span></figcaption>
+    </figure>
+
+    <!-- 8. PROGRESSO -->
+    <figure class="mock">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="appbar"><div class="dot"></div><span data-i18n="pg_t">Progresso</span><div class="sp"></div><div class="ic">📈</div></div>
+        <div class="scr-pad">
+          <div class="mc"><div class="row"><span class="lbl" data-i18n="pg_p">Peso corporal</span><span class="val">−3,2 kg</span></div><div class="bars"><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="hi"></i><i class="hi"></i><i class="hi"></i><i class="hi"></i></div><p style="font-size:.68rem;color:var(--muted)" data-i18n="pg_s">8 semanas · meta: −6 kg</p></div>
+          <div class="mc-row">
+            <div class="mc"><h4 style="font-size:.75rem" data-i18n="pg_m">Massa magra</h4><div class="big" style="font-size:1.1rem">+1,1 kg</div></div>
+            <div class="mc"><h4 style="font-size:.75rem" data-i18n="pg_g">Gordura</h4><div class="big accent" style="font-size:1.1rem">−4,3%</div></div>
+          </div>
+          <div class="mc"><h4 style="font-size:.78rem" data-i18n="pg_r">Recomp Detector</h4><p data-i18n="pg_rp">Você está perdendo gordura e ganhando músculo ao mesmo tempo. Mantenha o déficit leve! 👏</p></div>
+          <div class="mc"><h4 style="font-size:.78rem" data-i18n="pg_st">Sequência</h4><p>🔥 12 dias seguidos · <span data-i18n="pg_best">recorde</span></p></div>
+        </div>
+      </div></div>
+      <figcaption><b data-i18n="pg_t2">Progresso & dados</b> <span data-i18n="pg_d">Gráficos de peso e medidas, fotos de evolução, streaks e o detector de recomposição corporal.</span></figcaption>
+    </figure>
+
+    <!-- 9. ASSINATURA -->
+    <figure class="mock">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="appbar"><div class="dot"></div><span data-i18n="as_t">Cientifit+ Pro</span><div class="sp"></div><div class="ic">💎</div></div>
+        <div class="scr-pad">
+          <div class="mc mc-hero" style="text-align:center"><h4 data-i18n="as_h">7 dias grátis</h4><p data-i18n="as_p">Cancele quando quiser, direto no app ou PIX.</p></div>
+          <div class="mc-row">
+            <div class="plan"><h5 data-i18n="as_m">Mensal</h5><div class="price">R$ 29,90<small>/mês</small></div><ul><li data-i18n="as_1">Todos os treinos</li><li data-i18n="as_2">Scanner de IA</li></ul></div>
+            <div class="plan hot"><span class="tag" data-i18n="as_tag">MAIS VALE</span><h5 data-i18n="as_y">Anual</h5><div class="price">R$ 19,90<small>/mês</small></div><ul><li data-i18n="as_3">2 meses grátis</li><li data-i18n="as_4">Coach IA ilimitado</li></ul></div>
+          </div>
+          <button class="btn accent sm" data-i18n="as_cta">Assinar com PIX ou cartão</button>
+          <p style="font-size:.65rem;color:var(--muted);text-align:center" data-i18n="as_note">Pagamento em R$ · boleto disponível · LGPD</p>
+        </div>
+      </div></div>
+      <figcaption><b data-i18n="as_t2">Assinatura</b> <span data-i18n="as_d">Planos em reais com PIX/boleto, trial de 7 dias e preço anual com desconto — decisão pensada para o bolso brasileiro.</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ================= RECURSOS ================= -->
+<section class="doc-sec" id="recursos">
+  <span class="sec-tag">🗺️ <span data-i18n="rc_tag">Mapa de Recursos</span></span>
+  <h2 class="sec-title" data-i18n="rc_title">Todos os recursos, tela a tela</h2>
+  <table class="doc">
+    <thead><tr><th data-i18n="rc_tela">Tela</th><th data-i18n="rc_rec">Recursos</th><th data-i18n="rc_prio">Prioridade</th></tr></thead>
+    <tbody>
+      <tr><td><b data-i18n="rc_r1">Onboarding</b></td><td data-i18n="rc_r1d">3 slides, escolha de idioma (pt/en/es) e tema (claro/escuro), pedido de permissões (notificação, saúde)</td><td><span class="badge green" data-i18n="prio1">MVP</span></td></tr>
+      <tr><td><b data-i18n="rc_r2">Quiz de avaliação</b></td><td data-i18n="rc_r2d">7 perguntas, geração de plano personalizado, salvamento de medidas iniciais</td><td><span class="badge green" data-i18n="prio1">MVP</span></td></tr>
+      <tr><td><b data-i18n="rc_r3">Home</b></td><td data-i18n="rc_r3d">Treino do dia, resumo de calorias/água/passos, próxima refeição, streak, saudação</td><td><span class="badge green" data-i18n="prio1">MVP</span></td></tr>
+      <tr><td><b data-i18n="rc_r4">Treinos</b></td><td data-i18n="rc_r4d">Planos personalizados (musculação/casa), 250+ exercícios com vídeo, timer de descanso, sobrecarga progressiva, modo offline, log de séries</td><td><span class="badge green" data-i18n="prio1">MVP</span></td></tr>
+      <tr><td><b data-i18n="rc_r5">Nutrição</b></td><td data-i18n="rc_r5d">Metas de macros, banco de alimentos BR (arroz, feijão, açaí, pão de queijo…), refeições, água, diário</td><td><span class="badge green" data-i18n="prio1">MVP</span></td></tr>
+      <tr><td><b data-i18n="rc_r6">Scanner de IA</b></td><td data-i18n="rc_r6d">Foto → estimativa de macros, histórico de escaneamentos, correção manual</td><td><span class="badge gold" data-i18n="prio2">Fase 2</span></td></tr>
+      <tr><td><b data-i18n="rc_r7">Coach IA (chat)</b></td><td data-i18n="rc_r7d">Chat contextual com dados do usuário, ajuste de treino/dieta em tempo real, 3 idiomas</td><td><span class="badge gold" data-i18n="prio2">Fase 2</span></td></tr>
+      <tr><td><b data-i18n="rc_r8">Progresso</b></td><td data-i18n="rc_r8d">Gráficos (peso, medidas, fotos), streaks, Recomp Detector, metas</td><td><span class="badge gold" data-i18n="prio2">Fase 2</span></td></tr>
+      <tr><td><b data-i18n="rc_r9">Aulas</b></td><td data-i18n="rc_r9d">200+ lições curtas (nutrição, treino, recuperação) em texto e vídeo, 3 idiomas</td><td><span class="badge blue" data-i18n="prio3">Fase 3</span></td></tr>
+      <tr><td><b data-i18n="rc_r10">Comunidade</b></td><td data-i18n="rc_r10d">Desafios em grupo, comparação com amigos (opt-in), ranking de streaks</td><td><span class="badge blue" data-i18n="prio3">Fase 3</span></td></tr>
+      <tr><td><b data-i18n="rc_r11">Integrações</b></td><td data-i18n="rc_r11d">Apple Health / Google Fit, Apple Watch, WhatsApp (lembretes), PIX/boleto</td><td><span class="badge blue" data-i18n="prio3">Fase 3</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= TÉCNICA ================= -->
+<section class="doc-sec" id="tecnica">
+  <span class="sec-tag">⚙️ <span data-i18n="tec_tag">Especificação Técnica</span></span>
+  <h2 class="sec-title" data-i18n="tec_title">Arquitetura proposta</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><h3>📱 <span data-i18n="tec_1t">App</span></h3><p data-i18n="tec_1d">React Native (Expo) ou Flutter — um código para iOS e Android. Estado global com Zustand/Provider. Suporte offline-first com SQLite local.</p></div>
+    <div class="card"><h3>☁️ <span data-i18n="tec_2t">Backend</span></h3><p data-i18n="tec_2d">Node.js (NestJS) ou Supabase. Autenticação (Google/Apple/email), API REST + WebSocket. Pagamentos via Mercado Pago/Stripe com PIX.</p></div>
+    <div class="card"><h3>🧠 <span data-i18n="tec_3t">IA</span></h3><p data-i18n="tec_3d">LLM (GPT/Claude ou modelo local) para o coach e o scanner de comida (visão computacional). RAG com a base de conhecimento científica.</p></div>
+    <div class="card"><h3>🗄️ <span data-i18n="tec_4t">Dados</span></h3><p data-i18n="tec_4d">Banco de alimentos BR (TACO + IBGE como base), exercícios com vídeos (CDN), medidas e treinos do usuário. Backup e exportação de dados (LGPD).</p></div>
+    <div class="card"><h3>🔐 <span data-i18n="tec_5t">Segurança</span></h3><p data-i18n="tec_5d">Criptografia em trânsito e em repouso, dados de saúde com acesso restrito, consentimento explícito, exclusão total a pedido.</p></div>
+    <div class="card"><h3>🌎 <span data-i18n="tec_6t">i18n</span></h3><p data-i18n="tec_6d">Arquivos de tradução pt-BR / en / es. Formatos: datas e números no padrão local (1.580 vs 1,580), moeda em R$, US$ e €/MXN.</p></div>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="doc-sec" id="roadmap">
+  <span class="sec-tag">🗓️ <span data-i18n="rm_tag">Roadmap</span></span>
+  <h2 class="sec-title" data-i18n="rm_title">Fases de lançamento</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><span class="badge green" data-i18n="prio1">MVP</span><h3 style="margin-top:10px" data-i18n="rm_1t">Fase 1 — Lançamento (mês 1–4)</h3><ul><li data-i18n="rm_1a">Onboarding + quiz + planos personalizados</li><li data-i18n="rm_1b">Treinos com vídeo e timer (offline)</li><li data-i18n="rm_1c">Nutrição com banco de alimentos BR</li><li data-i18n="rm_1d">Assinatura em R$ (PIX) + trial 7 dias</li></ul></div>
+    <div class="card"><span class="badge gold" data-i18n="prio2">Fase 2</span><h3 style="margin-top:10px" data-i18n="rm_2t">Fase 2 — IA & dados (mês 5–8)</h3><ul><li data-i18n="rm_2a">Scanner de refeição por IA</li><li data-i18n="rm_2b">Coach IA contextual (3 idiomas)</li><li data-i18n="rm_2c">Progresso: gráficos, fotos, Recomp Detector</li><li data-i18n="rm_2d">Lembretes por WhatsApp</li></ul></div>
+    <div class="card"><span class="badge blue" data-i18n="prio3">Fase 3</span><h3 style="margin-top:10px" data-i18n="rm_3t">Fase 3 — Comunidade (mês 9+)</h3><ul><li data-i18n="rm_3a">Aulas e conteúdo educativo (200+)</li><li data-i18n="rm_3b">Desafios e ranking entre amigos</li><li data-i18n="rm_3c">Integração Apple Health / Google Fit / Watch</li><li data-i18n="rm_3d">Versão em espanhol completa + expansão LatAm</li></ul></div>
+  </div>
+</section>
+
+<footer class="doc">
+  <p><b>Cientifit+</b> · Documentação de produto v1.0 · pt-BR / EN / ES · Temas claro & escuro · <span id="footDate"></span></p>
+  <p style="margin-top:6px" data-i18n="foot_note">Documento de referência para desenvolvimento — branding, design system, telas, recursos e arquitetura.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+'use strict';
+/* ================= I18N (pt-BR / EN / ES) ================= */
+const I18N = {
+  pt: {
+    nav_inicio:'Início', nav_visao:'Visão & Público', nav_branding:'Branding', nav_design:'Design System',
+    nav_telas:'Telas & Fluxo', nav_recursos:'Mapa de Recursos', nav_tecnica:'Especificação Técnica', nav_roadmap:'Roadmap',
+    hero_tag:'Documentação de Produto · v1.0', hero_t1:'ciência que constrói o', hero_t2:'seu melhor corpo',
+    hero_sub:'App de treino e nutrição com base científica, desenhado para o público brasileiro: preços em reais, comida de verdade no banco de dados e um coach de IA que fala a sua língua.',
+    pill_dark:'Tema escuro', pill_light:'Tema claro', hero_cta:'Explorar a documentação', hero_cta2:'Ver telas', hero_logo_sub:'Seu treino com base na ciência',
+    visao_tag:'Visão & Público', visao_title:'Um app de fitness que o Brasil já entende', visao_sub:'O Cientifit+ traduz a proposta de um app científico de fitness para a realidade brasileira — sem perder a base científica, mas falando a língua, os valores e a cultura fitness do país.',
+    v1_t:'Ciência de verdade', v1_p:'Métodos validados por pesquisadores (sobrecarga progressiva, déficit calórico inteligente) explicados em linguagem simples, sem mimimi.',
+    v2_t:'Feito para o Brasil', v2_p:'Preços em reais, banco de alimentos com feijão, arroz, açaí, pão de queijo e coxinha, e planos que respeitam a rotina e o bolso brasileiro.',
+    v3_t:'Coach de IA acessível', v3_p:'Um assistente que responde em pt-BR, EN ou ES, entende "tô em déficit" e sugere ajustes práticos no treino e na dieta.',
+    v4_t:'Treino na academia e em casa', v4_p:'Planos para musculação (treino ABC), cárdio e treinos em casa sem equipamento — porque nem todo mundo treina em uma smart gym.',
+    v5_t:'Lembretes por WhatsApp', v5_p:'Notificações pelo canal que o brasileiro mais usa: lembrete de treino, de água e de refeição direto no WhatsApp.',
+    v6_t:'Dados protegidos', v6_p:'LGPD em primeiro lugar: dados de saúde criptografados, controle total do usuário e nenhuma venda de dados a terceiros.',
+    persona_t:'Persona principal', p1_p:'anos — homens e mulheres que treinam 3–5x por semana, mas sentem que "treinam no escuro" e querem orientação com método.',
+    p2_p:'ponto ideal de preço sugerido (equivalente a ~1 pizza por mês) — abaixo do custo de um personal, acima do "gratuito cheio de ads".',
+    p3_p:'pt-BR nativo, com EN e ES — pronto para o mercado latino e para brasileiros no exterior.',
+    br_t:'Ajustes culturais (por quê)', th_item:'Item', th_global:'Apps globais fazem', th_br:'Cientifit+ faz',
+    b1_t:'Banco de alimentos', b1_g:'Aveia, frango, brócolis, quinoa', b1_b:'+ arroz e feijão, açaí, pão de queijo, coxinha, tapioca, churrasco, feijoada (com moderação 😉)',
+    b2_t:'Termos', b2_g:'"Chest day", "abs", "cardio"', b2_b:'"Dia de peito", "abdômen", "aeróbico/cárdio", "treino ABC", "perna, costas, peito"',
+    b3_t:'Pagamento', b3_g:'Cartão internacional', b3_b:'PIX, boleto, cartão em R$, plano anual com 2 meses grátis',
+    b4_t:'Notificações', b4_g:'Push genérico', b4_b:'Push + lembrete por WhatsApp e modo "bora treinar?" com mensagens motivacionais',
+    b5_t:'Equipamento', b5_g:'Assume academia completa', b5_b:'Filtro por equipamento disponível: academia, halteres, elástico, peso do corpo (muitos treinam em casa)',
+    brand_tag:'Branding', brand_title:'Identidade: energia brasileira com método científico', brand_sub:'O nome "Cientifit+" une ciência e fitness. A marca é calorosa e motivacional, mas nunca promete milagre — fala de método, consistência e evidência.',
+    nm_t:'Nome e significado', nm_p1:'"cienti" de ciência + "fit" de fitness. O "+" representa evolução e a versão premium.',
+    nm_p2:'Alternativas avaliadas: FitCiência, TreinoCerto, CorpoCientífico, BiomeFit. "Cientifit" venceu por ser curto, fácil de pronunciar em pt/en/es e ter o domínio disponível.',
+    tv_t:'Tom de voz', tv_1:'Caloroso e direto: "Bora treinar?" em vez de "Time to work out?"', tv_2:'Científico, mas sem jargão: explica o "porquê" em 1 frase', tv_3:'Nunca promete resultado em X dias — fala em processo e consistência', tv_4:'Usa emojis com moderação e frases motivacionais BR ("foco no processo", "um dia de cada vez")',
+    pal_t:'Paleta de cores', typ_t:'Tipografia', logo_t:'Logo & uso', logo_p1:'O símbolo é um gráfico de progresso ascendente dentro de um círculo verde — remete a evolução, dados e ciência. Os pontos dourados marcam as conquistas.',
+    logo_p2:'Regras: fundo sempre em superfície clara/escura; o símbolo nunca é recolorido fora da paleta; mínimo de 32px; versão em ícone para app e favicon.',
+    ds_tag:'Design System', ds_title:'Componentes e temas (claro / escuro)', ds_sub:'Sistema em CSS variables: um único design, dois temas. O toggle acima alterna esta documentação — o app usa o mesmo mecanismo, com detecção automática do sistema e opção manual.',
+    btn_t:'Botões', b1:'Começar agora', b2:'Assinar', b3:'Pular', b4:'Continuar', btn_p:'Primário (gradiente verde) para a ação principal; dourado para compras/conquistas; ghost para ações secundárias. Raio 14px, altura mínima 48px (toque).',
+    chip_t:'Chips & badges', bd1:'Novo', bd2:'Premium', bd3:'IA', bd4:'Alerta', chip_p:'Chips para filtros e seleção (estado selecionado em verde). Badges para status e tags do conteúdo.',
+    inp_t:'Campos & busca', lbl1:'Peso (kg)', lbl2:'Nível de treino', opt1:'Iniciante', opt2:'Intermediário', opt3:'Avançado', inp_p:'Foco em acessibilidade: contraste AA, alvo de toque ≥ 44px, feedback de foco em verde.',
+    ctrl_t:'Controles & progresso', t1:'Treino', t2:'Dieta', t3:'Dados', ctrl_p:'Switch com cor primária, barras de progresso com gradiente e abas segmentadas para navegação em subseções.',
+    telas_tag:'Telas & Fluxo', telas_title:'As telas do app', telas_sub:'Fluxo principal: Onboarding → Quiz de avaliação → Home (treino do dia) → Treino / Nutrição / Chat IA / Progresso. As telas abaixo são mockups de alta fidelidade para guiar a implementação.',
+    ob_h:'Bora transformar?', ob_p:'Treino e nutrição com base científica, no seu ritmo e no seu bolso.', ob_cta:'Começar →', ob_t:'Onboarding', ob_d:'3 slides (benefício → ciência → privacidade), escolha de idioma e tema, CTA único.',
+    qz_t:'Avaliação', qz_h:'Qual é o seu principal objetivo?', qz_o1:'💪 Ganhar massa muscular', qz_o2:'🔥 Perder gordura', qz_o3:'⚖️ Recomp (ganhar músculo e perder gordura)', qz_o4:'❤️ Saúde e condicionamento', qz_t2:'Quiz de avaliação', qz_d:'7 perguntas: objetivo, nível, frequência, equipamento, lesões, medidas e dieta. Gera o plano personalizado.',
+    hm_t:'Cientifit+', hm_s:'Boa tarde, Rafa! 👋', hm_h:'Hoje é dia de PERNA 🦵', hm_d:'Treino 4 · 45 min · 6 exercícios', hm_cta:'Treinar', hm_c:'Calorias', hm_w:'Água 💧', hm_p:'Passos 🚶', hm_n:'Próxima refeição', hm_nm:'Almoço', hm_t2:'Home / Dashboard', hm_d2:'Resumo do dia: treino, calorias, água, passos e próxima refeição. Saudação calorosa e CTA único.',
+    tr_t:'Dia de Perna', tr_p1:'Exercício 2 de 6', tr_e1:'Agachamento', tr_s1:'4 × 8–10 · 60s descanso', tr_e2:'Leg Press', tr_s2:'4 × 10–12 · 60s', tr_e3:'Cadeira Extensora', tr_s3:'3 × 12–15 · 45s', tr_cta:'Concluir treino 🎉', tr_t2:'Treino do dia', tr_d:'Vídeos de execução, séries e descanso com timer, sobrecarga progressiva sugerida a cada sessão, modo offline para vídeos.',
+    nt_t:'Nutrição', nt_h:'Metas de hoje', nt_r:'Refeições', nt_b1:'Café da manhã', nt_b2:'Almoço', nt_b3:'Lanche', nt_cta:'📷 Escanear refeição', nt_t2:'Nutrição', nt_d:'Macros do dia, refeições com alimentos brasileiros e botão do scanner de IA.',
+    sc_t:'Scanner de IA', sc_h:'Aponte para a comida ou tire uma foto', sc_r:'Resultado estimado', sc_d:'Arroz, feijão, frango, salada', sc_cta:'Confirmar refeição', sc_t2:'Scanner de refeição (IA)', sc_d2:'Foto → estimativa de macros em segundos. Treinado também para pratos brasileiros (feijoada, açaí, PF).',
+    ch_t:'Coach IA', ch_m1:'Oi, Rafa! Vi que o treino de hoje é perna. Bora focar na execução? 🔥', ch_m2:'Tô com pouco tempo, posso cortar um exercício?', ch_m3:'Pode sim! Sugiro pular a Cadeira Extensora e manter o agachamento — ele recruta mais músculos. Ajustei seu plano de hoje (5 exercícios, 38 min). 👍', ch_ph:'Pergunte sobre treino, dieta…', ch_t2:'Chat com Coach IA', ch_d:'Assistente com acesso ao contexto do usuário (treinos, dieta, medidas) que responde em pt-BR, EN ou ES e ajusta planos em tempo real.',
+    pg_t:'Progresso', pg_p:'Peso corporal', pg_s:'8 semanas · meta: −6 kg', pg_m:'Massa magra', pg_g:'Gordura', pg_r:'Recomp Detector', pg_rp:'Você está perdendo gordura e ganhando músculo ao mesmo tempo. Mantenha o déficit leve! 👏', pg_st:'Sequência', pg_best:'recorde', pg_t2:'Progresso & dados', pg_d:'Gráficos de peso e medidas, fotos de evolução, streaks e o detector de recomposição corporal.',
+    as_t:'Cientifit+ Pro', as_h:'7 dias grátis', as_p:'Cancele quando quiser, direto no app ou PIX.', as_m:'Mensal', as_y:'Anual', as_tag:'MAIS VALE', as_1:'Todos os treinos', as_2:'Scanner de IA', as_3:'2 meses grátis', as_4:'Coach IA ilimitado', as_cta:'Assinar com PIX ou cartão', as_note:'Pagamento em R$ · boleto disponível · LGPD', as_t2:'Assinatura', as_d:'Planos em reais com PIX/boleto, trial de 7 dias e preço anual com desconto — decisão pensada para o bolso brasileiro.',
+    rc_tag:'Mapa de Recursos', rc_title:'Todos os recursos, tela a tela', rc_tela:'Tela', rc_rec:'Recursos', rc_prio:'Prioridade', prio1:'MVP', prio2:'Fase 2', prio3:'Fase 3',
+    rc_r1:'Onboarding', rc_r1d:'3 slides, escolha de idioma (pt/en/es) e tema (claro/escuro), pedido de permissões (notificação, saúde)',
+    rc_r2:'Quiz de avaliação', rc_r2d:'7 perguntas, geração de plano personalizado, salvamento de medidas iniciais',
+    rc_r3:'Home', rc_r3d:'Treino do dia, resumo de calorias/água/passos, próxima refeição, streak, saudação',
+    rc_r4:'Treinos', rc_r4d:'Planos personalizados (musculação/casa), 250+ exercícios com vídeo, timer de descanso, sobrecarga progressiva, modo offline, log de séries',
+    rc_r5:'Nutrição', rc_r5d:'Metas de macros, banco de alimentos BR (arroz, feijão, açaí, pão de queijo…), refeições, água, diário',
+    rc_r6:'Scanner de IA', rc_r6d:'Foto → estimativa de macros, histórico de escaneamentos, correção manual',
+    rc_r7:'Coach IA (chat)', rc_r7d:'Chat contextual com dados do usuário, ajuste de treino/dieta em tempo real, 3 idiomas',
+    rc_r8:'Progresso', rc_r8d:'Gráficos (peso, medidas, fotos), streaks, Recomp Detector, metas',
+    rc_r9:'Aulas', rc_r9d:'200+ lições curtas (nutrição, treino, recuperação) em texto e vídeo, 3 idiomas',
+    rc_r10:'Comunidade', rc_r10d:'Desafios em grupo, comparação com amigos (opt-in), ranking de streaks',
+    rc_r11:'Integrações', rc_r11d:'Apple Health / Google Fit, Apple Watch, WhatsApp (lembretes), PIX/boleto',
+    tec_tag:'Especificação Técnica', tec_title:'Arquitetura proposta',
+    tec_1t:'App', tec_1d:'React Native (Expo) ou Flutter — um código para iOS e Android. Estado global com Zustand/Provider. Suporte offline-first com SQLite local.',
+    tec_2t:'Backend', tec_2d:'Node.js (NestJS) ou Supabase. Autenticação (Google/Apple/email), API REST + WebSocket. Pagamentos via Mercado Pago/Stripe com PIX.',
+    tec_3t:'IA', tec_3d:'LLM (GPT/Claude ou modelo local) para o coach e o scanner de comida (visão computacional). RAG com a base de conhecimento científica.',
+    tec_4t:'Dados', tec_4d:'Banco de alimentos BR (TACO + IBGE como base), exercícios com vídeos (CDN), medidas e treinos do usuário. Backup e exportação de dados (LGPD).',
+    tec_5t:'Segurança', tec_5d:'Criptografia em trânsito e em repouso, dados de saúde com acesso restrito, consentimento explícito, exclusão total a pedido.',
+    tec_6t:'i18n', tec_6d:'Arquivos de tradução pt-BR / en / es. Formatos: datas e números no padrão local (1.580 vs 1,580), moeda em R$, US$ e €/MXN.',
+    rm_tag:'Roadmap', rm_title:'Fases de lançamento',
+    rm_1t:'Fase 1 — Lançamento (mês 1–4)', rm_1a:'Onboarding + quiz + planos personalizados', rm_1b:'Treinos com vídeo e timer (offline)', rm_1c:'Nutrição com banco de alimentos BR', rm_1d:'Assinatura em R$ (PIX) + trial 7 dias',
+    rm_2t:'Fase 2 — IA & dados (mês 5–8)', rm_2a:'Scanner de refeição por IA', rm_2b:'Coach IA contextual (3 idiomas)', rm_2c:'Progresso: gráficos, fotos, Recomp Detector', rm_2d:'Lembretes por WhatsApp',
+    rm_3t:'Fase 3 — Comunidade (mês 9+)', rm_3a:'Aulas e conteúdo educativo (200+)', rm_3b:'Desafios e ranking entre amigos', rm_3c:'Integração Apple Health / Google Fit / Watch', rm_3d:'Versão em espanhol completa + expansão LatAm',
+    foot_note:'Documento de referência para desenvolvimento — branding, design system, telas, recursos e arquitetura.'
+  },
+  en: {
+    nav_inicio:'Home', nav_visao:'Vision & Audience', nav_branding:'Branding', nav_design:'Design System',
+    nav_telas:'Screens & Flow', nav_recursos:'Feature Map', nav_tecnica:'Tech Spec', nav_roadmap:'Roadmap',
+    hero_tag:'Product Documentation · v1.0', hero_t1:'science that builds your', hero_t2:'best body',
+    hero_sub:'A science-based workout and nutrition app designed for the Brazilian audience: prices in reais, real food in the database and an AI coach that speaks your language.',
+    pill_dark:'Dark theme', pill_light:'Light theme', hero_cta:'Explore the documentation', hero_cta2:'See screens', hero_logo_sub:'Your training, backed by science',
+    visao_tag:'Vision & Audience', visao_title:'A fitness app Brazil already understands', visao_sub:'Cientifit+ adapts the idea of a science-based fitness app to the Brazilian reality — without losing the scientific foundation, but speaking the country\'s language, values and fitness culture.',
+    v1_t:'Real science', v1_p:'Methods validated by researchers (progressive overload, smart calorie deficit) explained simply, no nonsense.',
+    v2_t:'Made for Brazil', v2_p:'Prices in reais, a food database with beans, rice, açaí, pão de queijo and coxinha, and plans that respect the Brazilian routine and budget.',
+    v3_t:'Accessible AI coach', v3_p:'An assistant that answers in pt-BR, EN or ES, understands "I\'m in a deficit" and suggests practical tweaks to training and diet.',
+    v4_t:'Gym and home training', v4_p:'Plans for weight training (ABC split), cardio and home workouts with no equipment — because not everyone trains in a smart gym.',
+    v5_t:'WhatsApp reminders', v5_p:'Notifications through the channel Brazilians use the most: workout, water and meal reminders straight to WhatsApp.',
+    v6_t:'Protected data', v6_p:'LGPD first: encrypted health data, full user control and no third-party data selling.',
+    persona_t:'Main persona', p1_p:'years old — men and women training 3–5x a week who feel they "train in the dark" and want method-based guidance.',
+    p2_p:'suggested sweet spot (about the price of one pizza a month) — below a personal trainer, above "free with ads everywhere".',
+    p3_p:'native pt-BR, plus EN and ES — ready for the Latin market and Brazilians abroad.',
+    br_t:'Cultural adjustments (why)', th_item:'Item', th_global:'Global apps do', th_br:'Cientifit+ does',
+    b1_t:'Food database', b1_g:'Oats, chicken, broccoli, quinoa', b1_b:'+ rice and beans, açaí, pão de queijo, coxinha, tapioca, barbecue, feijoada (in moderation 😉)',
+    b2_t:'Terms', b2_g:'"Chest day", "abs", "cardio"', b2_b:'"Dia de peito", "abdômen", "cardio", "ABC split", "legs, back, chest"',
+    b3_t:'Payments', b3_g:'International card', b3_b:'PIX, boleto, card in R$, annual plan with 2 months free',
+    b4_t:'Notifications', b4_g:'Generic push', b4_b:'Push + WhatsApp reminders and "let\'s train?" mode with motivational messages',
+    b5_t:'Equipment', b5_g:'Assumes a full gym', b5_b:'Filter by available equipment: gym, dumbbells, resistance band, bodyweight (many train at home)',
+    brand_tag:'Branding', brand_title:'Identity: Brazilian energy with scientific method', brand_sub:'The name "Cientifit+" joins science and fitness. The brand is warm and motivating, but never promises miracles — it speaks of method, consistency and evidence.',
+    nm_t:'Name & meaning', nm_p1:'"cienti" from science + "fit" from fitness. The "+" represents evolution and the premium version.',
+    nm_p2:'Alternatives evaluated: FitCiência, TreinoCerto, CorpoCientífico, BiomeFit. "Cientifit" won for being short, easy to pronounce in pt/en/es and having the domain available.',
+    tv_t:'Tone of voice', tv_1:'Warm and direct: "Bora treinar?" instead of "Time to work out?"', tv_2:'Scientific, but jargon-free: explains the "why" in one sentence', tv_3:'Never promises results in X days — talks process and consistency', tv_4:'Uses emojis in moderation and Brazilian motivational phrases ("focus on the process", "one day at a time")',
+    pal_t:'Color palette', typ_t:'Typography', logo_t:'Logo & usage', logo_p1:'The symbol is an upward progress chart inside a green circle — evoking evolution, data and science. The golden dots mark achievements.',
+    logo_p2:'Rules: background always on a light/dark surface; the symbol is never recolored outside the palette; minimum 32px; icon version for app and favicon.',
+    ds_tag:'Design System', ds_title:'Components and themes (light / dark)', ds_sub:'System built on CSS variables: one design, two themes. The toggle above switches this documentation — the app uses the same mechanism, with automatic system detection and manual override.',
+    btn_t:'Buttons', b1:'Get started', b2:'Subscribe', b3:'Skip', b4:'Continue', btn_p:'Primary (green gradient) for the main action; golden for purchases/achievements; ghost for secondary actions. 14px radius, 48px minimum height (touch).',
+    chip_t:'Chips & badges', bd1:'New', bd2:'Premium', bd3:'AI', bd4:'Alert', chip_p:'Chips for filters and selection (selected state in green). Badges for status and content tags.',
+    inp_t:'Fields & search', lbl1:'Weight (kg)', lbl2:'Training level', opt1:'Beginner', opt2:'Intermediate', opt3:'Advanced', inp_p:'Accessibility focus: AA contrast, ≥ 44px touch targets, green focus feedback.',
+    ctrl_t:'Controls & progress', t1:'Workout', t2:'Diet', t3:'Data', ctrl_p:'Switch with primary color, gradient progress bars and segmented tabs for sub-navigation.',
+    telas_tag:'Screens & Flow', telas_title:'App screens', telas_sub:'Main flow: Onboarding → Assessment quiz → Home (today\'s workout) → Workout / Nutrition / AI Chat / Progress. The screens below are high-fidelity mockups to guide development.',
+    ob_h:'Ready to transform?', ob_p:'Science-based training and nutrition, at your pace and on your budget.', ob_cta:'Start →', ob_t:'Onboarding', ob_d:'3 slides (benefit → science → privacy), language and theme choice, single CTA.',
+    qz_t:'Assessment', qz_h:'What is your main goal?', qz_o1:'💪 Build muscle', qz_o2:'🔥 Lose fat', qz_o3:'⚖️ Recomp (gain muscle and lose fat)', qz_o4:'❤️ Health and conditioning', qz_t2:'Assessment quiz', qz_d:'7 questions: goal, level, frequency, equipment, injuries, measurements and diet. Generates the personalized plan.',
+    hm_t:'Cientifit+', hm_s:'Good afternoon, Rafa! 👋', hm_h:'Today is LEG DAY 🦵', hm_d:'Workout 4 · 45 min · 6 exercises', hm_cta:'Train', hm_c:'Calories', hm_w:'Water 💧', hm_p:'Steps 🚶', hm_n:'Next meal', hm_nm:'Lunch', hm_t2:'Home / Dashboard', hm_d2:'Daily summary: workout, calories, water, steps and next meal. Warm greeting and single CTA.',
+    tr_t:'Leg Day', tr_p1:'Exercise 2 of 6', tr_e1:'Squat', tr_s1:'4 × 8–10 · 60s rest', tr_e2:'Leg Press', tr_s2:'4 × 10–12 · 60s', tr_e3:'Leg Extension', tr_s3:'3 × 12–15 · 45s', tr_cta:'Finish workout 🎉', tr_t2:'Today\'s workout', tr_d:'Form videos, sets and rest timer, suggested progressive overload each session, offline video mode.',
+    nt_t:'Nutrition', nt_h:'Today\'s targets', nt_r:'Meals', nt_b1:'Breakfast', nt_b2:'Lunch', nt_b3:'Snack', nt_cta:'📷 Scan meal', nt_t2:'Nutrition', nt_d:'Daily macros, meals with Brazilian foods and the AI scanner button.',
+    sc_t:'AI Scanner', sc_h:'Point at the food or take a photo', sc_r:'Estimated result', sc_d:'Rice, beans, chicken, salad', sc_cta:'Confirm meal', sc_t2:'AI meal scanner', sc_d2:'Photo → macro estimate in seconds. Also trained on Brazilian dishes (feijoada, açaí, "prato feito").',
+    ch_t:'AI Coach', ch_m1:'Hi Rafa! I saw today\'s workout is legs. Let\'s focus on form? 🔥', ch_m2:'I\'m short on time, can I cut an exercise?', ch_m3:'Sure! I suggest skipping the Leg Extension and keeping the squat — it recruits more muscle. I adjusted today\'s plan (5 exercises, 38 min). 👍', ch_ph:'Ask about training, diet…', ch_t2:'AI Coach chat', ch_d:'Assistant with access to the user\'s context (workouts, diet, measurements) that answers in pt-BR, EN or ES and adjusts plans in real time.',
+    pg_t:'Progress', pg_p:'Body weight', pg_s:'8 weeks · goal: −6 kg', pg_m:'Lean mass', pg_g:'Body fat', pg_r:'Recomp Detector', pg_rp:'You are losing fat and gaining muscle at the same time. Keep the mild deficit! 👏', pg_st:'Streak', pg_best:'record', pg_t2:'Progress & data', pg_d:'Weight and measurement charts, progress photos, streaks and the body-recomposition detector.',
+    as_t:'Cientifit+ Pro', as_h:'7 days free', as_p:'Cancel anytime, in-app or via PIX.', as_m:'Monthly', as_y:'Yearly', as_tag:'BEST VALUE', as_1:'All workouts', as_2:'AI scanner', as_3:'2 months free', as_4:'Unlimited AI coach', as_cta:'Subscribe with PIX or card', as_note:'Payment in R$ · boleto available · LGPD', as_t2:'Subscription', as_d:'Plans in reais with PIX/boleto, 7-day trial and discounted yearly price — a decision made for the Brazilian budget.',
+    rc_tag:'Feature Map', rc_title:'Every feature, screen by screen', rc_tela:'Screen', rc_rec:'Features', rc_prio:'Priority', prio1:'MVP', prio2:'Phase 2', prio3:'Phase 3',
+    rc_r1:'Onboarding', rc_r1d:'3 slides, language choice (pt/en/es) and theme (light/dark), permission prompts (notifications, health)',
+    rc_r2:'Assessment quiz', rc_r2d:'7 questions, personalized plan generation, initial measurements',
+    rc_r3:'Home', rc_r3d:'Today\'s workout, calories/water/steps summary, next meal, streak, greeting',
+    rc_r4:'Workouts', rc_r4d:'Personalized plans (gym/home), 250+ video exercises, rest timer, progressive overload, offline mode, set logging',
+    rc_r5:'Nutrition', rc_r5d:'Macro targets, BR food database (rice, beans, açaí, pão de queijo…), meals, water, diary',
+    rc_r6:'AI Scanner', rc_r6d:'Photo → macro estimate, scan history, manual correction',
+    rc_r7:'AI Coach (chat)', rc_r7d:'Contextual chat with user data, real-time workout/diet adjustments, 3 languages',
+    rc_r8:'Progress', rc_r8d:'Charts (weight, measurements, photos), streaks, Recomp Detector, goals',
+    rc_r9:'Lessons', rc_r9d:'200+ short lessons (nutrition, training, recovery) in text and video, 3 languages',
+    rc_r10:'Community', rc_r10d:'Group challenges, friend comparison (opt-in), streak leaderboard',
+    rc_r11:'Integrations', rc_r11d:'Apple Health / Google Fit, Apple Watch, WhatsApp (reminders), PIX/boleto',
+    tec_tag:'Tech Spec', tec_title:'Proposed architecture',
+    tec_1t:'App', tec_1d:'React Native (Expo) or Flutter — one codebase for iOS and Android. Global state with Zustand/Provider. Offline-first with local SQLite.',
+    tec_2t:'Backend', tec_2d:'Node.js (NestJS) or Supabase. Auth (Google/Apple/email), REST API + WebSocket. Payments via Mercado Pago/Stripe with PIX.',
+    tec_3t:'AI', tec_3d:'LLM (GPT/Claude or local model) for the coach and the food scanner (computer vision). RAG with the scientific knowledge base.',
+    tec_4t:'Data', tec_4d:'BR food database (TACO + IBGE as base), video exercises (CDN), user measurements and workouts. Backup and data export (LGPD).',
+    tec_5t:'Security', tec_5d:'Encryption in transit and at rest, restricted health data access, explicit consent, full deletion on request.',
+    tec_6t:'i18n', tec_6d:'Translation files pt-BR / en / es. Local formats: dates and numbers (1,580 vs 1,580), currency in R$, US$ and €/MXN.',
+    rm_tag:'Roadmap', rm_title:'Launch phases',
+    rm_1t:'Phase 1 — Launch (month 1–4)', rm_1a:'Onboarding + quiz + personalized plans', rm_1b:'Video workouts with timer (offline)', rm_1c:'Nutrition with BR food database', rm_1d:'R$ subscription (PIX) + 7-day trial',
+    rm_2t:'Phase 2 — AI & data (month 5–8)', rm_2a:'AI meal scanner', rm_2b:'Contextual AI coach (3 languages)', rm_2c:'Progress: charts, photos, Recomp Detector', rm_2d:'WhatsApp reminders',
+    rm_3t:'Phase 3 — Community (month 9+)', rm_3a:'Lessons and educational content (200+)', rm_3b:'Challenges and friends leaderboard', rm_3c:'Apple Health / Google Fit / Watch integration', rm_3d:'Full Spanish version + LatAm expansion',
+    foot_note:'Reference document for development — branding, design system, screens, features and architecture.'
+  },
+  es: {
+    nav_inicio:'Inicio', nav_visao:'Visión & Público', nav_branding:'Marca', nav_design:'Sistema de Diseño',
+    nav_telas:'Pantallas & Flujo', nav_recursos:'Mapa de Funciones', nav_tecnica:'Especificación Técnica', nav_roadmap:'Hoja de Ruta',
+    hero_tag:'Documentación de Producto · v1.0', hero_t1:'ciencia que construye tu', hero_t2:'mejor cuerpo',
+    hero_sub:'App de entrenamiento y nutrición con base científica, diseñada para el público brasileño: precios en reales, comida real en la base de datos y un coach de IA que habla tu idioma.',
+    pill_dark:'Tema oscuro', pill_light:'Tema claro', hero_cta:'Explorar la documentación', hero_cta2:'Ver pantallas', hero_logo_sub:'Tu entrenamiento, respaldado por la ciencia',
+    visao_tag:'Visión & Público', visao_title:'Una app de fitness que Brasil ya entiende', visao_sub:'Cientifit+ adapta la propuesta de una app de fitness con base científica a la realidad brasileña — sin perder la base científica, pero hablando el idioma, los valores y la cultura fitness del país.',
+    v1_t:'Ciencia real', v1_p:'Métodos validados por investigadores (sobrecarga progresiva, déficit calórico inteligente) explicados con lenguaje simple, sin vueltas.',
+    v2_t:'Hecha para Brasil', v2_p:'Precios en reales, base de alimentos con frijoles, arroz, açaí, pão de queijo y coxinha, y planes que respetan la rutina y el bolsillo brasileño.',
+    v3_t:'Coach de IA accesible', v3_p:'Un asistente que responde en pt-BR, EN o ES, entiende "estoy en déficit" y sugiere ajustes prácticos en el entrenamiento y la dieta.',
+    v4_t:'Gimnasio y casa', v4_p:'Planes de musculación (rutina ABC), cardio y entrenamiento en casa sin equipo — porque no todos entrenan en un smart gym.',
+    v5_t:'Recordatorios por WhatsApp', v5_p:'Notificaciones por el canal que más usan los brasileños: recordatorio de entrenamiento, agua y comida directo a WhatsApp.',
+    v6_t:'Datos protegidos', v6_p:'LGPD primero: datos de salud cifrados, control total del usuario y ninguna venta de datos a terceros.',
+    persona_t:'Persona principal', p1_p:'años — hombres y mujeres que entrenan 3–5x por semana y sienten que "entrenan a ciegas", queriendo guía con método.',
+    p2_p:'punto ideal de precio sugerido (equivalente a ~1 pizza al mes) — por debajo de un personal trainer, por encima de "gratis lleno de anuncios".',
+    p3_p:'pt-BR nativo, más EN y ES — lista para el mercado latino y para brasileños en el exterior.',
+    br_t:'Ajustes culturales (por qué)', th_item:'Ítem', th_global:'Apps globales hacen', th_br:'Cientifit+ hace',
+    b1_t:'Base de alimentos', b1_g:'Avena, pollo, brócoli, quinoa', b1_b:'+ arroz y frijoles, açaí, pão de queijo, coxinha, tapioca, asado, feijoada (con moderación 😉)',
+    b2_t:'Términos', b2_g:'"Chest day", "abs", "cardio"', b2_b:'"Día de pecho", "abdomen", "cardio/aeróbico", "rutina ABC", "pierna, espalda, pecho"',
+    b3_t:'Pagos', b3_g:'Tarjeta internacional', b3_b:'PIX, boleto, tarjeta en R$, plan anual con 2 meses gratis',
+    b4_t:'Notificaciones', b4_g:'Push genérico', b4_b:'Push + recordatorio por WhatsApp y modo "¿entrenamos?" con mensajes motivacionales',
+    b5_t:'Equipo', b5_g:'Asume gimnasio completo', b5_b:'Filtro por equipo disponible: gimnasio, mancuernas, banda elástica, peso corporal (muchos entrenan en casa)',
+    brand_tag:'Marca', brand_title:'Identidad: energía brasileña con método científico', brand_sub:'El nombre "Cientifit+" une ciencia y fitness. La marca es cálida y motivadora, pero nunca promete milagros — habla de método, constancia y evidencia.',
+    nm_t:'Nombre y significado', nm_p1:'"cienti" de ciencia + "fit" de fitness. El "+" representa evolución y la versión premium.',
+    nm_p2:'Alternativas evaluadas: FitCiência, TreinoCerto, CorpoCientífico, BiomeFit. "Cientifit" ganó por ser corto, fácil de pronunciar en pt/en/es y tener dominio disponible.',
+    tv_t:'Tono de voz', tv_1:'Cálido y directo: "¿Bora entrenar?" en lugar de "Time to work out?"', tv_2:'Científico, pero sin jerga: explica el "porqué" en una frase', tv_3:'Nunca promete resultados en X días — habla de proceso y constancia', tv_4:'Usa emojis con moderación y frases motivacionales BR ("foco en el proceso", "un día a la vez")',
+    pal_t:'Paleta de colores', typ_t:'Tipografía', logo_t:'Logo y uso', logo_p1:'El símbolo es un gráfico de progreso ascendente dentro de un círculo verde — evoca evolución, datos y ciencia. Los puntos dorados marcan los logros.',
+    logo_p2:'Reglas: fondo siempre sobre superficie clara/oscura; el símbolo nunca se recolorea fuera de la paleta; mínimo 32px; versión ícono para app y favicon.',
+    ds_tag:'Sistema de Diseño', ds_title:'Componentes y temas (claro / oscuro)', ds_sub:'Sistema en variables CSS: un diseño, dos temas. El interruptor de arriba cambia esta documentación — la app usa el mismo mecanismo, con detección automática del sistema y opción manual.',
+    btn_t:'Botones', b1:'Empezar ahora', b2:'Suscribirse', b3:'Omitir', b4:'Continuar', btn_p:'Primario (gradiente verde) para la acción principal; dorado para compras/logros; ghost para acciones secundarias. Radio 14px, altura mínima 48px (toque).',
+    chip_t:'Chips y badges', bd1:'Nuevo', bd2:'Premium', bd3:'IA', bd4:'Alerta', chip_p:'Chips para filtros y selección (estado seleccionado en verde). Badges para estado y etiquetas del contenido.',
+    inp_t:'Campos y búsqueda', lbl1:'Peso (kg)', lbl2:'Nivel de entrenamiento', opt1:'Principiante', opt2:'Intermedio', opt3:'Avanzado', inp_p:'Enfoque en accesibilidad: contraste AA, objetivos táctiles ≥ 44px, feedback de foco en verde.',
+    ctrl_t:'Controles y progreso', t1:'Entreno', t2:'Dieta', t3:'Datos', ctrl_p:'Switch con color primario, barras de progreso con gradiente y pestañas segmentadas para subnavegación.',
+    telas_tag:'Pantallas & Flujo', telas_title:'Pantallas de la app', telas_sub:'Flujo principal: Onboarding → Quiz de evaluación → Home (entreno del día) → Entreno / Nutrición / Chat IA / Progreso. Las pantallas de abajo son mockups de alta fidelidad para guiar la implementación.',
+    ob_h:'¿Listo para transformarte?', ob_p:'Entrenamiento y nutrición con base científica, a tu ritmo y a tu bolsillo.', ob_cta:'Empezar →', ob_t:'Onboarding', ob_d:'3 diapositivas (beneficio → ciencia → privacidad), elección de idioma y tema, CTA único.',
+    qz_t:'Evaluación', qz_h:'¿Cuál es tu objetivo principal?', qz_o1:'💪 Ganar masa muscular', qz_o2:'🔥 Perder grasa', qz_o3:'⚖️ Recomp (ganar músculo y perder grasa)', qz_o4:'❤️ Salud y acondicionamiento', qz_t2:'Quiz de evaluación', qz_d:'7 preguntas: objetivo, nivel, frecuencia, equipo, lesiones, medidas y dieta. Genera el plan personalizado.',
+    hm_t:'Cientifit+', hm_s:'¡Buenas tardes, Rafa! 👋', hm_h:'¡Hoy es día de PIERNA 🦵', hm_d:'Entreno 4 · 45 min · 6 ejercicios', hm_cta:'Entrenar', hm_c:'Calorías', hm_w:'Agua 💧', hm_p:'Pasos 🚶', hm_n:'Próxima comida', hm_nm:'Almuerzo', hm_t2:'Home / Panel', hm_d2:'Resumen del día: entreno, calorías, agua, pasos y próxima comida. Saludo cálido y CTA único.',
+    tr_t:'Día de Pierna', tr_p1:'Ejercicio 2 de 6', tr_e1:'Sentadilla', tr_s1:'4 × 8–10 · 60s descanso', tr_e2:'Prensa de piernas', tr_s2:'4 × 10–12 · 60s', tr_e3:'Extensión de piernas', tr_s3:'3 × 12–15 · 45s', tr_cta:'Terminar entreno 🎉', tr_t2:'Entreno del día', tr_d:'Videos de ejecución, series y descanso con temporizador, sobrecarga progresiva sugerida en cada sesión, modo offline para videos.',
+    nt_t:'Nutrición', nt_h:'Metas de hoy', nt_r:'Comidas', nt_b1:'Desayuno', nt_b2:'Almuerzo', nt_b3:'Merienda', nt_cta:'📷 Escanear comida', nt_t2:'Nutrición', nt_d:'Macros del día, comidas con alimentos brasileños y botón del escáner de IA.',
+    sc_t:'Escáner IA', sc_h:'Apunta a la comida o toma una foto', sc_r:'Resultado estimado', sc_d:'Arroz, frijoles, pollo, ensalada', sc_cta:'Confirmar comida', sc_t2:'Escáner de comidas (IA)', sc_d2:'Foto → estimación de macros en segundos. Entrenado también en platos brasileños (feijoada, açaí, "prato feito").',
+    ch_t:'Coach IA', ch_m1:'¡Hola Rafa! Vi que el entreno de hoy es pierna. ¿Enfocamos en la ejecución? 🔥', ch_m2:'Tengo poco tiempo, ¿puedo quitar un ejercicio?', ch_m3:'¡Claro! Sugiero omitir la extensión de piernas y mantener la sentadilla — recluta más músculo. Ajusté tu plan de hoy (5 ejercicios, 38 min). 👍', ch_ph:'Pregunta sobre entreno, dieta…', ch_t2:'Chat con Coach IA', ch_d:'Asistente con acceso al contexto del usuario (entrenos, dieta, medidas) que responde en pt-BR, EN o ES y ajusta planes en tiempo real.',
+    pg_t:'Progreso', pg_p:'Peso corporal', pg_s:'8 semanas · meta: −6 kg', pg_m:'Masa magra', pg_g:'Grasa', pg_r:'Detector Recomp', pg_rp:'Estás perdiendo grasa y ganando músculo al mismo tiempo. ¡Mantén el déficit leve! 👏', pg_st:'Racha', pg_best:'récord', pg_t2:'Progreso y datos', pg_d:'Gráficos de peso y medidas, fotos de evolución, rachas y el detector de recomposición corporal.',
+    as_t:'Cientifit+ Pro', as_h:'7 días gratis', as_p:'Cancela cuando quieras, en la app o con PIX.', as_m:'Mensual', as_y:'Anual', as_tag:'MEJOR VALOR', as_1:'Todos los entrenos', as_2:'Escáner IA', as_3:'2 meses gratis', as_4:'Coach IA ilimitado', as_cta:'Suscribirse con PIX o tarjeta', as_note:'Pago en R$ · boleto disponible · LGPD', as_t2:'Suscripción', as_d:'Planes en reales con PIX/boleto, prueba de 7 días y precio anual con descuento — una decisión pensada para el bolsillo brasileño.',
+    rc_tag:'Mapa de Funciones', rc_title:'Todas las funciones, pantalla por pantalla', rc_tela:'Pantalla', rc_rec:'Funciones', rc_prio:'Prioridad', prio1:'MVP', prio2:'Fase 2', prio3:'Fase 3',
+    rc_r1:'Onboarding', rc_r1d:'3 diapositivas, elección de idioma (pt/en/es) y tema (claro/oscuro), solicitud de permisos (notificaciones, salud)',
+    rc_r2:'Quiz de evaluación', rc_r2d:'7 preguntas, generación de plan personalizado, medidas iniciales',
+    rc_r3:'Home', rc_r3d:'Entreno del día, resumen de calorías/agua/pasos, próxima comida, racha, saludo',
+    rc_r4:'Entrenos', rc_r4d:'Planes personalizados (gimnasio/casa), 250+ ejercicios con video, temporizador de descanso, sobrecarga progresiva, modo offline, registro de series',
+    rc_r5:'Nutrición', rc_r5d:'Metas de macros, base de alimentos BR (arroz, frijoles, açaí, pão de queijo…), comidas, agua, diario',
+    rc_r6:'Escáner IA', rc_r6d:'Foto → estimación de macros, historial de escaneos, corrección manual',
+    rc_r7:'Coach IA (chat)', rc_r7d:'Chat contextual con datos del usuario, ajuste de entreno/dieta en tiempo real, 3 idiomas',
+    rc_r8:'Progreso', rc_r8d:'Gráficos (peso, medidas, fotos), rachas, Detector Recomp, metas',
+    rc_r9:'Lecciones', rc_r9d:'200+ lecciones cortas (nutrición, entreno, recuperación) en texto y video, 3 idiomas',
+    rc_r10:'Comunidad', rc_r10d:'Desafíos grupales, comparación con amigos (opt-in), ranking de rachas',
+    rc_r11:'Integraciones', rc_r11d:'Apple Health / Google Fit, Apple Watch, WhatsApp (recordatorios), PIX/boleto',
+    tec_tag:'Especificación Técnica', tec_title:'Arquitectura propuesta',
+    tec_1t:'App', tec_1d:'React Native (Expo) o Flutter — un código para iOS y Android. Estado global con Zustand/Provider. Offline-first con SQLite local.',
+    tec_2t:'Backend', tec_2d:'Node.js (NestJS) o Supabase. Autenticación (Google/Apple/email), API REST + WebSocket. Pagos vía Mercado Pago/Stripe con PIX.',
+    tec_3t:'IA', tec_3d:'LLM (GPT/Claude o modelo local) para el coach y el escáner de comida (visión por computadora). RAG con la base de conocimiento científico.',
+    tec_4t:'Datos', tec_4d:'Base de alimentos BR (TACO + IBGE como base), ejercicios con video (CDN), medidas y entrenos del usuario. Respaldo y exportación de datos (LGPD).',
+    tec_5t:'Seguridad', tec_5d:'Cifrado en tránsito y en reposo, acceso restringido a datos de salud, consentimiento explícito, eliminación total a pedido.',
+    tec_6t:'i18n', tec_6d:'Archivos de traducción pt-BR / en / es. Formatos locales: fechas y números (1,580 vs 1.580), moneda en R$, US$ y €/MXN.',
+    rm_tag:'Hoja de Ruta', rm_title:'Fases de lanzamiento',
+    rm_1t:'Fase 1 — Lanzamiento (mes 1–4)', rm_1a:'Onboarding + quiz + planes personalizados', rm_1b:'Entrenos con video y temporizador (offline)', rm_1c:'Nutrición con base de alimentos BR', rm_1d:'Suscripción en R$ (PIX) + prueba 7 días',
+    rm_2t:'Fase 2 — IA y datos (mes 5–8)', rm_2a:'Escáner de comidas por IA', rm_2b:'Coach IA contextual (3 idiomas)', rm_2c:'Progreso: gráficos, fotos, Detector Recomp', rm_2d:'Recordatorios por WhatsApp',
+    rm_3t:'Fase 3 — Comunidad (mes 9+)', rm_3a:'Lecciones y contenido educativo (200+)', rm_3b:'Desafíos y ranking entre amigos', rm_3c:'Integración Apple Health / Google Fit / Watch', rm_3d:'Versión en español completa + expansión LatAm',
+    foot_note:'Documento de referencia para desarrollo — marca, sistema de diseño, pantallas, funciones y arquitectura.'
+  }
+};
+
+/* ================= TEMA ================= */
+const root=document.documentElement;
+const themeBtn=document.getElementById('themeBtn');
+function setTheme(t){
+  root.dataset.theme=t;
+  themeBtn.textContent=t==='dark'?'🌙':'☀️';
+  try{localStorage.setItem('cf_theme',t);}catch{}
+}
+themeBtn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+
+/* ================= IDIOMA ================= */
+let curLang='pt';
+function setLang(l){
+  curLang=l;
+  document.documentElement.lang=l==='pt'?'pt-BR':l;
+  const dict=I18N[l];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(dict[k]!==undefined)el.textContent=dict[k];
+  });
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  try{localStorage.setItem('cf_lang',l);}catch{}
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+/* ================= NAV SCROLLSPY ================= */
+const links=[...document.querySelectorAll('nav.side a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy=new IntersectionObserver(en=>{
+  en.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>spy.observe(s));
+
+/* ================= BOTÕES HERO ================= */
+document.querySelector('.hero-cta .btn.primary').addEventListener('click',()=>document.querySelector('#visao').scrollIntoView({behavior:'smooth'}));
+document.querySelector('.hero-cta .btn.ghost').addEventListener('click',()=>document.querySelector('#telas').scrollIntoView({behavior:'smooth'}));
+
+/* ================= INIT ================= */
+try{
+  const savedTheme=localStorage.getItem('cf_theme');
+  if(savedTheme)setTheme(savedTheme);
+  else if(matchMedia('(prefers-color-scheme: light)').matches)setTheme('light');
+  const savedLang=localStorage.getItem('cf_lang');
+  if(savedLang&&I18N[savedLang])setLang(savedLang);
+}catch{}
+document.getElementById('footDate').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
