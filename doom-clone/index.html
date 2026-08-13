@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>DOOM CLONE — three.js</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+  body { font-family: "Courier New", Consolas, monospace; color: #c8d0c8; user-select: none; }
+  #game { position: fixed; inset: 0; }
+  #game canvas { display: block; }
+  #scanlines { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: .35;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); }
+  #hud { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+  #crosshair { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; transform: translate(-50%,-50%); opacity: .9; }
+  #crosshair::before, #crosshair::after { content: ""; position: absolute; background: #eef4ee; box-shadow: 0 0 3px #000; }
+  #crosshair::before { left: 8px; top: 0; width: 4px; height: 20px; }
+  #crosshair::after { left: 0; top: 8px; width: 20px; height: 4px; }
+  #weaponView { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(66vw, 640px); image-rendering: pixelated; opacity: .97; }
+  .panel { background: rgba(6,8,10,.62); border: 2px solid rgba(150,160,150,.35);
+    padding: 8px 12px; letter-spacing: 1px; }
+  #panelHealth { position: absolute; left: 16px; bottom: 16px; }
+  #hpLabel { font-size: 13px; color: #e85a4a; margin-bottom: 4px; }
+  #hpBar { width: 190px; height: 13px; border: 1px solid #6a7670; background: #1a0508; position: relative; }
+  #hpFill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#e85a4a,#a02820); width: 100%; }
+  #hpNum { position: absolute; right: 4px; top: 0; font-size: 10px; color: #fff; line-height: 13px; text-shadow: 0 0 3px #000; }
+  #panelAmmo { position: absolute; right: 16px; bottom: 16px; text-align: right; min-width: 170px; }
+  #ammoBig { font-size: 34px; color: #ffd27a; text-shadow: 0 0 8px rgba(255,180,60,.4); line-height: 1; }
+  #weaponName { font-size: 13px; color: #9aa49a; margin-top: 2px; }
+  #ammoLine { font-size: 11px; color: #7a847a; margin-top: 5px; }
+  #slots { position: absolute; right: 16px; bottom: 118px; display: flex; gap: 6px; }
+  .slot { border: 2px solid rgba(150,160,150,.25); background: rgba(6,8,10,.5);
+    padding: 4px 8px; font-size: 11px; color: #6a746a; text-align: center; min-width: 86px; }
+  .slot.owned { color: #b8c2b8; }
+  .slot.selected { border-color: #ffd27a; color: #ffd27a; box-shadow: 0 0 10px rgba(255,180,60,.25); }
+  #topLeft { position: absolute; left: 16px; top: 16px; }
+  #levelName { font-size: 14px; color: #9dff9d; text-shadow: 0 0 6px rgba(90,255,90,.4); margin-bottom: 4px; }
+  #kills { font-size: 13px; color: #c8d0c8; }
+  #hint { font-size: 11px; color: #7a847a; margin-top: 4px; max-width: 280px; }
+  #minimapWrap { position: absolute; right: 16px; top: 16px; text-align: center; }
+  #minimap { display: block; border: 2px solid rgba(150,160,150,.35); background: #05060a; }
+  #minimapLabel { font-size: 10px; color: #7a847a; letter-spacing: 2px; margin-bottom: 3px; }
+  #message { position: absolute; left: 50%; top: 60%; transform: translate(-50%,-50%);
+    font-size: 15px; text-align: center; text-shadow: 0 0 6px #000; letter-spacing: 1px; opacity: 0; }
+  #vignette { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(200,20,10,.75) 100%); }
+  .screen { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(2,3,5,.88); text-align: center; gap: 14px; }
+  .screen h1 { font-size: 64px; color: #e83a2a; letter-spacing: 6px;
+    text-shadow: 0 0 22px rgba(232,58,42,.65), 0 3px 0 #400; font-family: Impact, "Courier New", monospace; }
+  .screen h2 { font-size: 22px; color: #ffd27a; letter-spacing: 3px; }
+  .screen p { font-size: 14px; color: #aab4aa; max-width: 560px; line-height: 1.7; }
+  .controls { display: grid; grid-template-columns: auto auto; gap: 6px 18px; text-align: left; font-size: 13px; margin-top: 6px; }
+  .controls b { color: #e8f0e8; }
+  .btn { pointer-events: auto; margin-top: 18px; font-family: inherit; font-size: 18px; letter-spacing: 3px; color: #0c0c0c;
+    background: #ffd27a; border: 2px solid #a8782a; padding: 10px 34px; cursor: pointer; }
+  .btn:hover { background: #ffe9b0; }
+  .stat { font-size: 16px; color: #c8d0c8; letter-spacing: 1px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="scanlines"></div>
+<div id="hud">
+  <div id="vignette"></div>
+  <div id="crosshair"></div>
+  <canvas id="weaponView" width="480" height="300"></canvas>
+  <div id="topLeft" class="panel">
+    <div id="levelName">DOOM CLONE — FASE 1: BASE UAC</div>
+    <div id="kills">INIMIGOS: 0/0</div>
+    <div id="hint"></div>
+  </div>
+  <div id="minimapWrap">
+    <div id="minimapLabel">MAPA</div>
+    <canvas id="minimap" width="224" height="224"></canvas>
+  </div>
+  <div id="panelHealth" class="panel">
+    <div id="hpLabel">VIDA</div>
+    <div id="hpBar"><div id="hpFill"></div><span id="hpNum">100</span></div>
+  </div>
+  <div id="slots">
+    <div class="slot" data-i="0">1<br>PISTOLA</div>
+    <div class="slot" data-i="1">2<br>ESCOPETA</div>
+    <div class="slot" data-i="2">3<br>METRALH.</div>
+    <div class="slot" data-i="3">4<br>PLASMA</div>
+  </div>
+  <div id="panelAmmo" class="panel">
+    <div id="ammoBig">60</div>
+    <div id="weaponName">PISTOLA</div>
+    <div id="ammoLine">BALAS 60 · CARTUCHOS 0 · CELULAS 0</div>
+  </div>
+  <div id="message"></div>
+</div>
+<div id="screenStart" class="screen">
+  <h1>DOOM CLONE</h1>
+  <h2>FASE 1 — BASE UAC</h2>
+  <p>Uma base infestada. <b>Elimine todos os 9 demonios</b> e fuja pela saida verde.</p>
+  <div class="controls">
+    <span><b>WASD</b> — mover</span><span><b>Mouse</b> — mirar</span>
+    <span><b>Botao esq.</b> — atirar</span><span><b>1-4 / Roda</b> — trocar arma</span>
+    <span><b>Shift</b> — correr</span><span><b>M</b> — som liga/desliga</span>
+    <span><b>Esc</b> — pausar</span><span><b>4 armas · 3 tipos de inimigos</b></span>
+  </div>
+  <button class="btn" id="btnStart">▶ COMEÇAR</button>
+</div>
+<div id="screenPause" class="screen hidden">
+  <h2>PAUSADO</h2>
+  <p>Clique para continuar.</p>
+</div>
+<div id="screenDead" class="screen hidden">
+  <h1>VOCE MORREU</h1>
+  <p>Os demonios venceram desta vez.</p>
+  <button class="btn" id="btnRestart1">REINICIAR (R)</button>
+</div>
+<div id="screenWin" class="screen hidden">
+  <h1>FASE CONCLUIDA!</h1>
+  <h2>VOCE ESCAPOU DA BASE UAC</h2>
+  <div class="stat" id="winStats"></div>
+  <button class="btn" id="btnRestart2">JOGAR NOVAMENTE</button>
+</div>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
